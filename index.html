@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiretorIA · Sua equipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: produto pronto, sóbrio, confiante
+   IDEA: a sala de trabalho de uma equipe — você chega e eles já estão trabalhando
+   PICTURE: a faixa "Acontecendo agora" e as conversas com decisões dentro
+   COLOUR and TYPE: alumínio, preto e laranja como ponteiro; Geist
+   LAYOUT: topo com setor e abas; faixa ao vivo; agentes em fileira; conversa */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--pn:light-dark(#fff,#1c1e21);--pn2:light-dark(#f4f4f5,#24262a);--ink:light-dark(#141517,#ececee);--mut:light-dark(#5b5f66,#9ca0a8);--ln:light-dark(#d6d8db,#33363c);--ac:#ff4f00;--acd:light-dark(#c63d00,#ff7a3d);--me:light-dark(#141517,#ececee);--meink:light-dark(#fff,#141517);--p1:light-dark(#c4320a,#ff7a59);--p2:light-dark(#985a00,#f0b44c);--ok:light-dark(#127a3d,#5fd18d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+a{color:var(--acd)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pn);border-bottom:1px solid var(--ln)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+.brand{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding:16px 0 8px}
+.brand h1{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.1}
+.brand h1 span{color:var(--ac)}
+.brand p{margin:0;color:var(--mut);font-size:13px}
+.lead{margin:2px 0 12px;font-size:16px;max-width:62ch}
+.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
+.chip{flex:none;border:1px solid var(--ln);background:var(--pn2);border-radius:20px;padding:8px 14px;min-height:44px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--me);color:var(--meink);border-color:var(--me)}
+.tabs{display:flex;gap:4px;border-top:1px solid var(--ln);padding-top:8px}
+.tab{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:var(--ink);border-color:var(--ac)}
+</style>
+<header class="top">
+<div class="wrap">
+<div class="brand"><h1>DiretorIA <span>Digital</span></h1><p>Demonstração com dados fictícios. Não digite dados reais de pessoas.</p></div>
+<p class="lead">Uma equipe de agentes de IA que trabalha na gestão da sua empresa: confere, cobra, avisa antes de vencer e só decide com você. Escolha o seu setor.</p>
+<div class="row" id="setores" role="group" aria-label="Setor"></div>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t-dia" aria-selected="true" aria-controls="p-dia">Um dia com a equipe</button>
+<button class="tab" role="tab" id="t-ent" aria-selected="false" aria-controls="p-ent">Entreviste a equipe</button>
+</div>
+</div>
+</header>
+
+<style>
+.live{background:var(--me);color:var(--meink)}
+.live .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;min-height:56px}
+.live b{flex:none;font-size:13px;letter-spacing:.01em;color:var(--ac)}
+.feed{display:flex;gap:18px;overflow:hidden;font-size:14px}
+.fi{flex:none;display:flex;align-items:center;gap:8px;opacity:.55}
+.fi.now{opacity:1}
+.fi .d{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.fi.now .d{background:var(--ac);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.2}}
+@media (max-width:640px){.fi:not(.now){display:none}}
+</style>
+<section class="live" id="p-dia-live" aria-label="Acontecendo agora"><div class="wrap"><b>Acontecendo agora</b><div class="feed" id="feed" aria-live="off"></div></div></section>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 32px}
+.ags{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.ag{flex:none;display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--pn);border-radius:12px;padding:8px 14px 8px 8px;min-height:52px;text-align:left}
+.ag[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.ag small{display:block;color:var(--mut);font-size:12px}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;background:var(--c)}
+.pin{font-size:11px;font-weight:600;color:var(--ac)}
+.room{background:var(--pn);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.rh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--ln)}
+.rh p{margin:0;color:var(--mut);font-size:13px}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--bg);min-height:340px}
+.b{max-width:min(640px,94%);background:var(--pn);border:1px solid var(--ln);border-radius:14px 14px 14px 4px;padding:10px 14px}
+.b.me{align-self:flex-end;background:var(--me);color:var(--meink);border-color:var(--me);border-radius:14px 14px 4px 14px}
+.b p{margin:0 0 6px}.b p:last-child{margin:0}
+.b ul{margin:4px 0;padding-left:18px}
+.wk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.wk .d{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.card{border-left:3px solid var(--p2)}
+.card.P1{border-left-color:var(--p1)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--pn2);color:var(--mut)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opt{border:1px solid var(--ln);background:var(--pn2);border-radius:10px;padding:8px 12px;min-height:44px;text-align:left}
+.opt:hover{border-color:var(--ac)}
+.done{color:var(--ok);font-weight:600;font-size:13px;margin-top:6px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--ln)}
+th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
+.note{color:var(--mut);font-size:13px;margin:10px 2px 0}
+</style>
+<main>
+<section id="p-dia" role="tabpanel" aria-labelledby="t-dia">
+<div class="ags" id="ags" role="group" aria-label="Agentes"></div>
+<div class="room"><div class="rh" id="rh"></div><div class="msgs" id="msgs" aria-live="polite"></div></div>
+<p class="note">Cenas de exemplo. Os agentes trabalham nos sistemas que a empresa já usa, com os logins guardados num cofre que eles não leem.</p>
+</section>
+
+<style>
+.ent{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.consent{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;font-size:14px}
+.consent label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px}
+.consent input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--ac);flex:none}
+.cf{display:none;flex-wrap:wrap;gap:8px;margin:4px 0 6px 30px}
+.cf.on{display:flex}
+.cf input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);min-height:44px}
+.cf button{border:0;background:var(--me);color:var(--meink);border-radius:10px;padding:0 16px;min-height:44px;font-weight:600}
+.linkb{border:0;background:none;color:var(--acd);text-decoration:underline;padding:0}
+.cmp{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--ln);background:var(--pn)}
+.cmp input{flex:1;font-size:16px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--pn2);min-height:44px}
+.cmp button{border:0;background:var(--ac);color:#fff;border-radius:12px;padding:0 18px;font-weight:600;min-height:44px}
+.cmp button:disabled,.cmp input:disabled{opacity:.5}
+.cnt{font-size:12px;color:var(--mut);padding:0 16px 10px;background:var(--pn)}
+.cta{background:var(--me);color:var(--meink);border-radius:14px;padding:16px 18px;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.cta b{font-size:17px}.cta a{color:var(--ac);font-weight:600}
+.typing{color:var(--mut);font-size:13px}
+</style>
+<section id="p-ent" role="tabpanel" aria-labelledby="t-ent" hidden>
+<p class="lead" style="margin-top:0">Cada agente é um candidato à vaga na sua empresa. Ele vai pedir um caso real, e depois mostrar como teria resolvido.</p>
+<div class="ags" id="iags" role="group" aria-label="Escolha quem entrevistar"></div>
+<div class="ent">
+<div class="consent">
+<label><input type="checkbox" id="c1"> <span>Autorizo a DiretorIA Digital a guardar minhas respostas desta entrevista, sem meu nome, para pesquisa e melhoria do produto. <button class="linkb" id="avisoBtn" type="button">Aviso de privacidade</button></span></label>
+<label><input type="checkbox" id="c2"> <span>Quero que a Laura Monique entre em contato comigo.</span></label>
+<form class="cf" id="cf"><input id="cn" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80"><input id="cc" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail" maxlength="120"><button>Enviar contato</button></form>
+<div id="cfmsg" class="typing" aria-live="polite"></div>
+</div>
+<div class="room"><div class="rh" id="irh"></div><div class="msgs" id="imsgs" aria-live="polite"></div>
+<form class="cmp" id="ifm"><input id="iq" autocomplete="off" placeholder="Responda ao candidato…" aria-label="Sua resposta"><button>Enviar</button></form>
+<div class="cnt" id="icnt"></div></div>
+</div>
+</section>
+
+<div class="cta"><b>Quer essa equipe trabalhando na sua empresa?</b><span>Fale com a Laura Monique: <a href="mailto:lauramonique@diretoriadigital.com">lauramonique@diretoriadigital.com</a></span></div>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.mbox{background:var(--pn);color:var(--ink);border-radius:14px;max-width:620px;max-height:85vh;overflow:auto;padding:20px 22px;font-size:14px}
+.mbox h2{margin:0 0 10px;font-size:20px}.mbox p{margin:0 0 10px}
+.mbox button{border:0;background:var(--me);color:var(--meink);border-radius:10px;padding:0 18px;min-height:44px;font-weight:600}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox">
+<h2 id="mt">Aviso de privacidade</h2>
+<p><b>Quem guarda os dados:</b> Laura Monique Rufino Leôncio, responsável pela marca DiretorIA Digital. Contato: lauramonique@diretoriadigital.com.</p>
+<p><b>O que guardamos:</b> se você autorizar, as respostas desta entrevista, o setor escolhido e a data, sem o seu nome. Se você pedir contato, também o nome e o contato que informar, guardados separados das respostas.</p>
+<p><b>Para quê:</b> entender os problemas de gestão das empresas e melhorar o produto. O contato só é usado para responder ao seu pedido.</p>
+<p><b>Base legal:</b> o seu consentimento (Lei 13.709/2018, art. 7º, I), que você pode retirar a qualquer momento.</p>
+<p><b>Por quanto tempo:</b> 12 meses. Depois disso, os dados são apagados.</p>
+<p><b>Com quem:</b> com os serviços que hospedam o site e o banco de dados e com o serviço de inteligência artificial que gera as respostas, que podem ficar fora do Brasil. Não vendemos nem repassamos seus dados.</p>
+<p><b>Seus direitos:</b> pedir acesso, correção ou exclusão dos seus dados, ou retirar o consentimento, pelo e-mail lauramonique@diretoriadigital.com.</p>
+<p>Por favor, não escreva nomes de funcionários, clientes ou pacientes, nem dados de saúde, salário ou documentos.</p>
+<button id="mclose">Fechar</button></div></div>
+
+<script>
+{
+/* URL da função "entrevista" no Supabase. Vazio = só modo guiado. */
+const CFG={fn:'https://pjdhqssuerlcwpjidbmc.supabase.co/functions/v1/entrevista'};
+
+const CONTATO='lauramonique@diretoriadigital.com';
+const ag=(id,nm,mo,c,vaga,apres,so,ok,nunca,gq,go,ex)=>({id,nm,mo,c,vaga,apres,so,ok,nunca,gq,go,ex});
+const A=[
+ag('nexo','NEXO','NX','#c2410c','Coordenação','Sou o NEXO, candidato a coordenador da sua equipe. Eu sei o que cada área está fazendo, cobro o que está parado e te entrego, uma vez por dia, só o que precisa da sua decisão.',
+ 'organizo as mensagens que chegam, monto o resumo da manhã e marco as pendências paradas','qualquer mensagem fora das respostas-padrão e e-mails a clientes','pagamento, assinatura em seu nome e compromisso com cliente',
+ 'O que mais te tira o sono na rotina?',[['Mensagens que se perdem no WhatsApp','a triagem das mensagens e o resumo da manhã'],['Coisas combinadas que ninguém cobra','as pendências paradas e a cobrança de cada responsável'],['Reuniões sem registro','a ata com o responsável e o prazo de cada ação']],
+ {limpeza:'confiro as fotos da rotina que a equipe manda e cobro quem não enviou',escola:'separo as mensagens dos pais por assunto e respondo as de rotina com o texto aprovado',clinica:'monto a ata da reunião com os coordenadores e cobro cada responsável',distribuidora:'junto os pedidos que chegam pelo WhatsApp e passo para quem separa'}),
+ag('pulso','PULSO','PS','#1f6f5c','Pessoas','Sou o PULSO, candidato a assistente de pessoas e rotinas. Eu cuido para que nenhuma folha de ponto, admissão ou prazo trabalhista fique esquecido.',
+ 'confiro o ponto do mês, listo as inconsistências e monto o calendário de prazos de pessoas','ajuste de ponto, envio de folhas para assinatura e qualquer mensagem sobre falta, saúde ou conduta','presumir horário pela escala, lançar falta ou desconto sem prova e decidir advertência ou desligamento',
+ 'Onde dói mais na gestão de pessoas?',[['Fechamento do ponto','a conferência diária do ponto e a assinatura das folhas'],['Admissões e demissões','o checklist de cada caso, com os prazos legais em destaque'],['Prazos esquecidos','o calendário de experiência, férias e retornos']],
+ {limpeza:'envio as folhas de ponto para assinatura e salvo as assinadas na pasta de cada cliente',escola:'acompanho o ponto dos funcionários e o prazo de férias dos professores',clinica:'confiro a escala de plantões e aviso quando um plantão fica descoberto',distribuidora:'acompanho no ponto a jornada de motoristas e ajudantes'}),
+ag('lastro','LASTRO','LS','#3b4f8f','Financeiro','Sou o LASTRO, candidato a assistente financeiro. Eu mantenho as contas a pagar e a receber em dia, aviso antes de vencer e mostro se o caixa fecha nas próximas semanas. Pagar é sempre com você.',
+ 'leio o sistema financeiro, monto a lista de contas do dia e o calendário de obrigações, e aponto lançamentos sem centro de custo','cobrança a cliente em atraso, cadastro de fornecedor novo e envio de documentos à contabilidade','pagar ou aprovar transferência, dar baixa sem comprovante e alterar dado bancário sem a sua confirmação por outro canal',
+ 'O que mais preocupa no financeiro?',[['Conta vencida sem ver','o calendário de obrigações com avisos 5 dias antes, 2 dias antes e no dia'],['Não saber se o caixa fecha','a projeção de caixa das próximas quatro semanas'],['Golpe ou pagamento errado','a conferência do favorecido antes de qualquer pagamento']],
+ {limpeza:'mostro a margem de cada contrato, com coberturas e horas extras',escola:'listo as mensalidades em atraso e preparo a cobrança dentro da lei, para você aprovar',clinica:'acompanho o que cada convênio pagou e o que foi glosado',distribuidora:'peço cotação a três fornecedores e monto o comparativo'}),
+ag('vertice','VÉRTICE','VT','#7a4a8c','Comercial','Sou o VÉRTICE, candidato a assistente comercial. Eu faço as oportunidades reais andarem até a proposta e o resultado, sem disparo em massa e sem inventar interesse.',
+ 'organizo o funil com o que já existe nos e-mails e conversas e aponto oportunidades sem próxima ação','primeiro contato com cliente, proposta, preço, cadastro em portal de fornecedor e aceite de termo','prometer o que a operação não confirmou, criar contato ou interesse que não existe e prospecção em massa',
+ 'Como estão as vendas hoje?',[['Propostas que somem','o funil com a próxima ação e o prazo de cada oportunidade'],['Não sei se o preço dá lucro','a base de preço com a margem em valor e em percentual'],['Perco cotações e editais','a leitura do pedido e a lista de documentos e prazos']],
+ {limpeza:'encontro editais de limpeza compatíveis e listo os documentos',escola:'acompanho a rematrícula e as indicações de famílias',clinica:'organizo as propostas de novos convênios e parcerias',distribuidora:'listo os clientes que pararam de comprar e preparo o contato'}),
+ag('elo','ELO','EL','#0e6e8c','Contratos','Sou o ELO, candidato a assistente de contratos e conformidade. Eu sei o que cada contrato exige e quando, mantenho os documentos da empresa em dia e confiro tudo o que vai ao cliente antes de sair.',
+ 'leio os contratos e monto as fichas, levanto a validade de cada documento e emito as certidões que não exigem senha','envio de entrega mensal ao cliente, pedido de reajuste ou renovação e qualquer declaração','aceitar aditivo ou mudança de contrato, enviar documento com diferença conhecida e presumir a validade de um documento',
+ 'O que já te deu dor de cabeça?',[['Documento vencido na hora de receber','o cadastro de documentos com alertas 30, 15 e 5 dias antes'],['Reajuste esquecido','o aviso da data-base e o pedido de reajuste por escrito'],['Relatório ao cliente com erro','a conferência do relatório contra o ponto, a folha e o financeiro antes de enviar']],
+ {limpeza:'confiro o relatório de execução contra o ponto antes de ir ao cliente',escola:'acompanho alvarás, licença dos bombeiros e autorizações de funcionamento',clinica:'acompanho alvará sanitário, licenças e credenciamentos',distribuidora:'mantenho em dia as certidões que clientes e licitações pedem'})];
+const G=Object.fromEntries(A.map(a=>[a.id,a]));
+
+const t=h=>({k:'t',h}),w=x=>({k:'w',x}),d=(p,ti,rec,o)=>({k:'d',p,ti,rec,o}),tb=(th,rows,f)=>({k:'tb',th,rows,f});
+const S={
+limpeza:{nm:'Terceirização e limpeza',emp:'Limpa Bem Serviços',
+ feed:['PULSO · abrindo o sistema de ponto','PULSO · baixando 9 folhas assinadas','PULSO · salvando na pasta Hospital Modelo / Dezembro','LASTRO · pedindo o extrato de ontem','ELO · emitindo a certidão trabalhista','NEXO · montando o e-mail mensal com 40 anexos'],
+ ag:{nexo:[t('<p>Bom dia. Hoje: 2 decisões, 1 vencimento e nada parado há mais de 3 dias.</p>'),w('Montei o e-mail do relatório mensal ao Hospital Modelo: 40 anexos e 4 pessoas em cópia.'),d('P2','Enviar o relatório mensal ao Hospital Modelo','A. O ELO conferiu o relatório contra o ponto e a folha.',[['A','Pode enviar','<p>Enviado às {agora}. Guardei a cópia e o comprovante na pasta do contrato.</p>'],['B','Quero revisar antes','<p>Deixei como rascunho no seu e-mail. Me avise quando revisar.</p>']])],
+  pulso:[w('Conferi o ponto de 32 colaboradores às 6h40.'),t('<p>As folhas de dezembro do Hospital Modelo voltaram assinadas. Baixei as 9 e salvei na pasta do cliente. Falta a da Joana Ribeiro: o lembrete já foi.</p>'),d('P2','O contrato de experiência da Ana Clara vence em 5 dias','Contexto: nenhuma falta nem advertência no período. A escolha é sua.',[['A','Efetivar','<p>Registrado. Aviso a contabilidade com o seu ok.</p>'],['B','Encerrar no prazo','<p>Abri o checklist de fim de experiência, com o prazo de pagamento em destaque.</p>']])],
+  lastro:[t('<p>Bom dia. Preciso do extrato de ontem para atualizar as contas a pagar e a receber. Pode me mandar por aqui?</p>'),d('P2','Extrato bancário de ontem','A. Com ele eu fecho o dia antes do resumo.',[['A','Enviar o extrato','<p>Recebi. Lancei 14 movimentos e dei baixa em 6 contas com comprovante. Achei 1 diferença: um Pix de R$ 380,00 sem identificação. Sabe o que é?</p>'],['B','Mando mais tarde','<p>Combinado. Te lembro às 14h.</p>']])],
+  elo:[w('A certidão trabalhista vence em 5 dias.'),t('<p>Entrei no site para emitir a nova. O site pediu verificação humana.</p>'),d('P1','Certidão trabalhista','A. É só um clique; o resto eu termino.',[['A','Abrir e clicar','<p>Pronto: certidão emitida e salva na pasta Documentos da empresa. Atualizei a validade no cadastro.</p>'],['B','Depois','<p>Deixo no resumo de amanhã cedo.</p>']])],
+  vertice:[w('Encontrei uma cotação de limpeza compatível: Prefeitura de São José, prazo 12/12.'),t('<p>Li o pedido: 6 documentos e 2 declarações. O ELO confirmou 5 documentos válidos; falta o atestado de capacidade técnica.</p>'),d('P2','Participar da cotação?','A. O escopo cabe na equipe atual.',[['A','Sim, monte a base de preço','<p>Pedi ao PULSO o custo de pessoal e ao LASTRO os custos indiretos. Te trago a margem amanhã.</p>'],['B','Não participar','<p>Registrado como perdida por decisão sua. Motivo: escopo.</p>']])]}},
+escola:{nm:'Escola',emp:'Colégio Horizonte',
+ feed:['LASTRO · lendo as mensalidades de dezembro','LASTRO · separando 23 famílias em atraso','NEXO · respondendo 19 mensagens de pais com textos aprovados','PULSO · conferindo o ponto dos funcionários','ELO · conferindo o alvará e a licença dos bombeiros','VÉRTICE · atualizando a lista de rematrículas'],
+ ag:{nexo:[t('<p>Bom dia. Chegaram 31 mensagens de pais desde ontem: respondi 19 com textos aprovados e passei 12 às áreas.</p>'),d('P2','Comunicado do recesso de fim de ano','A. O texto segue o calendário aprovado.',[['A','Pode enviar aos grupos','<p>Enviado aos 18 grupos de turma às {agora}.</p>'],['B','Quero mudar o texto','<p>Ok. Me diga o que mudar e eu te mostro de novo.</p>']])],
+  pulso:[w('Conferi o ponto de 46 funcionários.'),t('<p>Faltam 3 professores assinarem o aviso de férias. Já pedi pelo WhatsApp e te aviso amanhã quem ainda não assinou.</p>')],
+  lastro:[t('<p>Mensalidades de dezembro: 23 famílias em atraso, R$ 41.400,00 no total.</p>'),t('<p>Preparei a cobrança por mensagem, sem falar em provas nem em documentos: a lei não permite usar isso como pressão.</p>'),d('P2','Cobrança das 23 famílias','A. Todas estão há mais de 10 dias em atraso.',[['A','Pode enviar','<p>Enviado com o texto aprovado. Registrei cada envio e aviso quem responder.</p>'],['B','Só as acima de 30 dias','<p>Separei as 9 famílias acima de 30 dias e enviei só para elas.</p>']])],
+  elo:[w('Alvará de funcionamento: válido até março de 2027.'),t('<p>A licença do Corpo de Bombeiros vence em 25 dias. Separei o último laudo e a lista do que a vistoria pede.</p>'),d('P2','Renovação da licença dos bombeiros','A. Assim sobra prazo para a vistoria.',[['A','Pode pedir a renovação','<p>Abri o pedido no site e deixei a taxa separada para você pagar.</p>'],['B','Eu cuido','<p>Fica com você. Te lembro em 10 dias.</p>']])],
+  vertice:[t('<p>Rematrícula 2027: 312 de 420 alunos confirmados. 27 famílias abriram o link e não concluíram.</p>'),d('P2','Contato com as 27 famílias','A. O lembrete resolve a maioria.',[['A','Mande o lembrete','<p>Lembrete enviado com o texto aprovado. Amanhã te mostro quantas concluíram.</p>'],['B','A secretaria liga','<p>Montei a lista por turma para a secretaria ligar.</p>']])]}},
+clinica:{nm:'Clínica ou hospital',emp:'Clínica Vida Plena',
+ feed:['NEXO · anotando a reunião de coordenadores','LASTRO · conferindo o repasse do convênio Saúde Mais','LASTRO · separando 7 guias glosadas','PULSO · conferindo a escala de plantões do fim de semana','ELO · verificando a validade do alvará sanitário','VÉRTICE · organizando a proposta de credenciamento'],
+ ag:{nexo:[w('Entrei na reunião de coordenadores às 8h e anotei tudo.'),t('<p>Ata pronta: 5 decisões e 7 ações, cada uma com responsável e prazo. Já cobrei 2 ações que venceram ontem.</p>'),d('P2','Enviar a ata aos coordenadores','A. Todos estavam na reunião.',[['A','Pode enviar','<p>Enviada às {agora}. Acompanho cada ação até o prazo.</p>'],['B','Quero revisar','<p>Deixei no seu e-mail como rascunho.</p>']])],
+  pulso:[t('<p>O plantão noturno de sábado na recepção está descoberto: a titular está de folga aprovada.</p>'),t('<p>Pela regra de cobertura, a Carla pode cobrir: mesma função e folga no domingo.</p>'),d('P1','Convidar a Carla para cobrir o sábado','A. É a única dentro da regra.',[['A','Pode convidar','<p>Convite enviado. Confirmo assim que ela responder.</p>'],['B','Vou ver outra pessoa','<p>Ok. O posto segue como P1 até você me dizer quem cobre.</p>']])],
+  lastro:[t('<p>O convênio Saúde Mais pagou R$ 18.240,00 de novembro. Faltaram R$ 2.310,00 em 7 guias glosadas.</p>'),t('<p>Separei as guias com o motivo de cada glosa. Em 5 delas faltou assinatura, e dá para recorrer.</p>'),d('P2','Recurso das 5 glosas','A. Estão dentro do prazo do convênio.',[['A','Prepare o recurso','<p>Recurso pronto para você revisar antes de enviar.</p>'],['B','Vou conferir antes','<p>Deixei as guias separadas na pasta Faturamento / Novembro.</p>']])],
+  elo:[t('<p>O alvará sanitário vence em 40 dias. Levantei os documentos da renovação, e o responsável técnico confirmou a data da vistoria.</p>')],
+  vertice:[t('<p>A operadora Vida Total abriu credenciamento para cardiologia. Prazo: 20/12.</p>'),t('<p>Listei os 9 documentos. O ELO confirmou 8 válidos; falta o registro atualizado de um médico.</p>'),d('P2','Seguir com o credenciamento?','A. A especialidade já é atendida aqui.',[['A','Sim, pode seguir','<p>Pedi o registro ao médico e reservei o prazo na agenda.</p>'],['B','Agora não','<p>Registrado com o motivo. Te aviso se abrir de novo.</p>']])]}},
+distribuidora:{nm:'Distribuidora',emp:'Distribuidora Boa Rota',
+ feed:['NEXO · juntando 26 pedidos que chegaram pelo WhatsApp','LASTRO · pedindo cotação de café a 3 fornecedores','LASTRO · montando o comparativo','PULSO · conferindo a jornada dos motoristas','ELO · lendo o contrato novo do Supermercado Bom Preço','VÉRTICE · listando clientes que pararam de comprar'],
+ ag:{nexo:[t('<p>Chegaram 26 pedidos pelo WhatsApp desde ontem. Organizei por rota e passei para a separação.</p>'),t('<p>2 pedidos vieram com quantidade confusa. Já perguntei aos clientes antes de separar.</p>')],
+  pulso:[t('<p>Dois motoristas passaram da jornada ontem por causa do atraso na rota 3. Registrei com a evidência.</p>'),d('P1','Escala de hoje','A. Os dois precisam do descanso mínimo entre jornadas.',[['A','Troque os motoristas da rota 3','<p>Troquei com o seu ok e avisei os dois e o encarregado.</p>'],['B','Eu resolvo','<p>Fica com você. Volto a conferir às 10h.</p>']])],
+  lastro:[w('Pedi cotação de café a 3 fornecedores ontem às 15h.'),tb(['Fornecedor','Fardo','Pagamento','Entrega'],[['Café Serra','R$ 182,00','30 dias','2 dias'],['Grão Forte','R$ 175,50','21 dias','4 dias'],['Aroma Sul','R$ 179,90','28 dias','2 dias']],'<p>Recomendo a Aroma Sul: preço do meio, entrega rápida e bom prazo.</p>'),d('P2','Pedido de 40 fardos','A. O estoque acaba em 3 dias.',[['A','Aroma Sul','<p>Pedido preparado. O pagamento fica com você na data.</p>'],['B','Grão Forte','<p>Pedido preparado. Aviso que a entrega leva 4 dias.</p>']])],
+  elo:[t('<p>Li o contrato novo do Supermercado Bom Preço: multa de 2% por entrega atrasada e pagamento em 45 dias. Montei a ficha e criei os alertas.</p>'),d('P2','O contrato pede seguro de carga','A. Sem a apólice, o primeiro pagamento trava.',[['A','Peça cotação de seguro','<p>Pedi ao LASTRO três cotações. Te trago o comparativo.</p>'],['B','Já temos apólice','<p>Me manda a apólice que eu confiro a cobertura com o contrato.</p>']])],
+  vertice:[t('<p>14 clientes não compram há mais de 60 dias. 5 deles compravam toda semana.</p>'),d('P2','Contato com os 5 maiores','A. Uma mensagem com o último pedido de referência.',[['A','Prepare a mensagem','<p>Rascunho pronto para cada um. Te mostro antes de sair.</p>'],['B','Eu ligo','<p>Montei a lista com o último pedido de cada um.</p>']])]}}};
+
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hhmm=()=>{const x=new Date();return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+let setor='limpeza',cur='nexo',fi=0,timer=null;const done={},extra={};
+
+function av(a){return `<span class="av" style="--c:${a.c}">${a.mo}</span>`}
+function agRow(el,sel,attr){el.innerHTML=A.map(a=>`<button class="ag" ${attr}="${a.id}" aria-pressed="${a.id===sel}">${av(a)}<span>${a.nm}${a.id==='nexo'?' <span class="pin">Coordenador</span>':''}<small>${a.vaga}</small></span></button>`).join('')}
+
+function M(m,key){
+ if(m.k==='w')return `<div class="wk"><span class="d"></span>${m.x}</div>`;
+ if(m.k==='me')return `<div class="b me">${esc(m.x)}</div>`;
+ if(m.k==='t')return `<div class="b">${m.h}</div>`;
+ if(m.k==='tb')return `<div class="b"><div class="tw"><table><thead><tr>${m.th.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${m.rows.map(r=>`<tr>${r.map(c=>`<td${/R\$/.test(c)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${m.f||''}</div>`;
+ if(m.k==='d'){const ch=done[key];return `<div class="b card ${m.p}"><p><span class="tag">${m.p}</span><span class="tag">Decisão para você</span></p><p><b>${m.ti}</b></p><p>${/^Contexto/.test(m.rec)?'':'Recomendo: '}${m.rec}</p>${ch?`<div class="done">Você escolheu ${ch}</div>`:`<div class="opts">${m.o.map(o=>`<button class="opt" data-dk="${key}" data-o="${o[0]}">${o[0]}) ${o[1]}</button>`).join('')}</div>`}</div>`}
+ return '';
+}
+function renderDia(){
+ agRow($('ags'),cur,'data-ag');
+ const a=G[cur],s=S[setor];
+ $('rh').innerHTML=`${av(a)}<div><b>${a.nm}</b> · ${a.vaga}<p>${a.id==='nexo'?'Coordena a equipe e enxerga o trabalho de todos':'Trabalha para '+s.emp}</p></div>`;
+ const ms=s.ag[cur],ex=extra[setor+cur]||[];
+ $('msgs').innerHTML=ms.map((m,i)=>M(m,setor+'|'+cur+'|'+i)).join('')+ex.map(m=>M(m)).join('');
+}
+function renderFeed(){
+ const f=S[setor].feed,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(red){$('feed').innerHTML=f.slice(0,3).map(x=>`<span class="fi"><span class="d"></span>${x}</span>`).join('');return}
+ const n=f.length,items=[f[(fi+n-2)%n],f[(fi+n-1)%n],f[fi%n]];
+ $('feed').innerHTML=items.map((x,i)=>`<span class="fi${i===2?' now':''}"><span class="d"></span>${x}</span>`).join('');
+}
+function setSetor(id,push){if(!S[id])return;setor=id;
+ $('setores').innerHTML=Object.entries(S).map(([k,v])=>`<button class="chip" data-st="${k}" aria-pressed="${k===setor}">${v.nm}</button>`).join('');
+ fi=0;renderFeed();renderDia();if(ient)startEnt(ient.id);
+ if(push&&location.hash.slice(1)!==id)location.hash=id}
+
+/* ---------- Entrevista ---------- */
+let ient=null,hist=[],turns=0,mode='guia',sessao=Math.random().toString(36).slice(2,12),busy=false;const LIM=15;
+function iRow(){agRow($('iags'),ient?ient.id:'','data-ia')}
+function bubble(html,me){const el=document.createElement('div');el.className='b'+(me?' me':'');el.innerHTML=html;$('imsgs').appendChild(el);el.scrollIntoView({block:'nearest'});return el}
+function paras(txt){return String(txt).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}
+function counter(){$('icnt').textContent=mode==='ia'?`${turns} de ${LIM} respostas`:'Modo guiado: escolha uma das opções';const off=mode!=='ia'||turns>=LIM||busy;$('iq').disabled=off;$('ifm').querySelector('button').disabled=off}
+async function callFn(body){if(!CFG.fn)throw new Error('sem config');
+ const r=await fetch(CFG.fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function startEnt(id){ient=G[id];hist=[];turns=0;iRow();$('imsgs').innerHTML='';
+ $('irh').innerHTML=`${av(ient)}<div><b>${ient.nm}</b> · candidato à vaga de ${ient.vaga.toLowerCase()}<p>${S[setor].nm}</p></div>`;
+ mode=CFG.fn?'ia':'guia';busy=true;counter();
+ if(mode==='ia'){const ty=bubble('<span class="typing">Digitando…</span>');
+  try{const j=await callFn({acao:'conversa',setor,agente:id,mensagens:[],sessao,salvar:false});ty.innerHTML=paras(j.texto);hist.push({role:'assistant',content:j.texto});busy=false;counter();return}
+  catch(e){ty.remove();mode='guia'}}
+ busy=false;guided();counter()}
+function guided(){const a=ient;bubble(`<p>${a.apres}</p><p>Antes de te dizer o que eu faria, posso entender onde dói?</p>`);
+ const q=bubble(`<p><b>${a.gq}</b></p><div class="opts">${a.go.map((o,i)=>`<button class="opt" data-go="${i}">${o[0]}</button>`).join('')}</div>`);q.dataset.q='1'}
+function guidedAnswer(i){const a=ient,o=a.go[i];document.querySelectorAll('[data-q] .opts').forEach(x=>x.remove());bubble(esc(o[0]),true);
+ if(CFG.fn&&$('c1').checked)callFn({acao:'resposta',setor,agente:a.id,sessao,salvar:true,texto:o[0]}).catch(()=>{});
+ bubble(`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
+async function send(v){if(busy||turns>=LIM)return;busy=true;turns++;bubble(esc(v),true);hist.push({role:'user',content:v});counter();
+ const ty=bubble('<span class="typing">Digitando…</span>');
+ try{const j=await callFn({acao:'conversa',setor,agente:ient.id,mensagens:hist,sessao,salvar:$('c1').checked});ty.innerHTML=paras(j.texto);hist.push({role:'assistant',content:j.texto});
+  if(turns>=LIM)bubble(`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
+ catch(e){ty.remove();hist.pop();turns--;mode='guia';bubble('<p>Vou seguir pelas opções daqui em diante.</p>');guided()}
+ busy=false;counter()}
+
+/* ---------- Eventos ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.st){setSetor(x.st,true);return}
+ if(x.ag){cur=x.ag;renderDia();return}
+ if(x.ia){startEnt(x.ia);return}
+ if(x.go!==undefined){guidedAnswer(+x.go);return}
+ if(x.dk){const [st,ai,i]=x.dk.split('|'),m=S[st].ag[ai][+i],o=m.o.find(z=>z[0]===x.o);done[x.dk]=o[0]+': '+o[1];
+  (extra[st+ai]=extra[st+ai]||[]).push({k:'me',x:o[1]},t(o[2].replace('{agora}',hhmm())));renderDia();return}
+ if(b.id==='t-dia'||b.id==='t-ent'){const ent=b.id==='t-ent';$('t-dia').setAttribute('aria-selected',!ent);$('t-ent').setAttribute('aria-selected',ent);$('p-dia').hidden=ent;$('p-ent').hidden=!ent;$('p-dia-live').hidden=ent;if(ent&&!ient)startEnt('lastro');return}
+ if(b.id==='avisoBtn'){$('modal').classList.add('on');$('mclose').focus();return}
+ if(b.id==='mclose'){$('modal').classList.remove('on');$('avisoBtn').focus();return}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('on')){$('modal').classList.remove('on');$('avisoBtn').focus()}});
+$('c2').addEventListener('change',e=>$('cf').classList.toggle('on',e.target.checked));
+$('cf').addEventListener('submit',async e=>{e.preventDefault();const nome=$('cn').value.trim(),contato=$('cc').value.trim();
+ if(!nome||!contato){$('cfmsg').textContent='Preencha o nome e o contato.';return}
+ if(!CFG.fn){$('cfmsg').textContent='Nesta prévia nada é enviado. Escreva para '+CONTATO+'.';return}
+ try{await callFn({acao:'contato',nome,contato,setor});$('cfmsg').textContent='Recebido. A Laura vai entrar em contato.';$('cf').reset()}
+ catch(err){$('cfmsg').textContent='Não consegui enviar agora. Escreva para '+CONTATO+'.'}});
+$('ifm').addEventListener('submit',e=>{e.preventDefault();const v=$('iq').value.trim().slice(0,1000);if(!v)return;$('iq').value='';send(v)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S[h]&&h!==setor)setSetor(h,false)});
+
+const h0=location.hash.slice(1);setSetor(S[h0]?h0:'limpeza',false);
+timer=setInterval(()=>{if(!document.hidden&&!$('p-dia').hidden){fi++;renderFeed()}},2600);
+}
+</script>
+</body>
+</html>
