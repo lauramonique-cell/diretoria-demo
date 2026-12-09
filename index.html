@@ -4,80 +4,122 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DiretorIA · Sua equipe</title>
+<link rel="icon" href="https://diretoriadigital.com/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
-/* VOICE: produto pronto, sóbrio, confiante
-   IDEA: a sala de trabalho de uma equipe — você chega e eles já estão trabalhando
-   PICTURE: a faixa "Acontecendo agora" e as conversas com decisões dentro
-   COLOUR and TYPE: alumínio, preto e laranja como ponteiro; Geist
-   LAYOUT: topo com setor e abas; faixa ao vivo; agentes em fileira; conversa */
-:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--pn:light-dark(#fff,#1c1e21);--pn2:light-dark(#f4f4f5,#24262a);--ink:light-dark(#141517,#ececee);--mut:light-dark(#5b5f66,#9ca0a8);--ln:light-dark(#d6d8db,#33363c);--ac:#ff4f00;--acd:light-dark(#c63d00,#ff7a3d);--me:light-dark(#141517,#ececee);--meink:light-dark(#fff,#141517);--p1:light-dark(#c4320a,#ff7a59);--p2:light-dark(#985a00,#f0b44c);--ok:light-dark(#127a3d,#5fd18d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Identidade DiretorIA Digital: marinho, verde-água, creme; Manrope + Instrument Serif.
+   Estrutura: equipe à esquerda (NEXO fixo no topo), início com aviso + "Um dia com a equipe", conversa à direita. */
+:root{--nv:#050E1F;--nv2:#0B1220;--tl:#14B8A6;--tl2:#5EEAD4;--tld:#0F766E;--bg:#F7F6F3;--pn:#fff;--pn2:#EFEDE8;--ink:#0B1220;--mut:#5B6472;--ln:#E2DFD8;--sm:#9AA4B2;--p1:#C2410C;--p2:#B45309;--ok:#16A34A}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
-button,input{font:inherit;color:inherit}button{cursor:pointer}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-a{color:var(--acd)}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+a{color:var(--tld)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100dvh}
+/* Equipe (lateral) */
+.side{position:sticky;top:0;height:100dvh;overflow-y:auto;background:var(--nv);color:#fff;display:flex;flex-direction:column;gap:6px;padding:14px 12px 16px}
+.logo{display:block;width:190px;height:auto;margin:2px 6px 8px}
+.logo-t{display:none;font-weight:700;font-size:20px;margin:6px 8px 12px}.logo-t span{color:var(--tl2)}
+.home{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#fff;border-radius:12px;padding:10px;min-height:44px;text-align:left;font-weight:600}
+.home:hover,.it:hover,.tile:hover{background:rgba(255,255,255,.06)}
+.home[aria-current=true]{background:rgba(94,234,212,.12)}
+.home svg{flex:none;color:var(--tl2)}
+.sel{display:grid;gap:4px;padding:4px 10px 10px;font-size:12px;color:var(--sm)}
+.sel select{background:var(--nv2);color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.tile{position:relative;display:flex;align-items:center;gap:12px;width:100%;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.07);color:#fff;border-radius:14px;padding:12px;text-align:left}
+.tile[aria-current=true],.it[aria-current=true]{background:rgba(94,234,212,.14);border-color:var(--tl)}
+.badge{position:absolute;left:46px;top:44px;width:20px;height:20px;border-radius:50%;background:#F2A93B;color:var(--nv);display:grid;place-items:center;font-size:11px;font-weight:700;border:2px solid var(--nv)}
+.sl{margin:12px 10px 2px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sm)}
+.it{display:flex;align-items:center;gap:12px;width:100%;border:1px solid transparent;background:none;color:#fff;border-radius:12px;padding:9px 10px;min-height:56px;text-align:left}
+.tx{display:grid;gap:1px;min-width:0}
+.tx b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx em{font-style:normal;font-size:12.5px;color:#D5DAE1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small{font-size:12px;color:var(--sm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sm);margin-right:6px;vertical-align:1px}
+.tx small i.on{background:var(--tl2);animation:pl 1.2s infinite}
+@keyframes pl{50%{opacity:.25}}
+.sf{margin-top:auto;padding:14px 10px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:var(--sm)}
+.sf a{color:var(--tl2);font-weight:600}
+/* Avatares próprios */
+.av{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--i)}
+.av svg{width:58%;height:58%}
+.av.lg{width:52px;height:52px}
+.av.sm{width:32px;height:32px}
+/* Barra do celular */
+.mbar{display:none}
+.scrim{display:none}
+@media (max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;inset:0 auto 0 0;z-index:20;width:min(86vw,320px);transform:translateX(-102%);transition:transform .25s ease}
+ .side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}
+ .scrim.on{display:block;position:fixed;inset:0;z-index:15;background:rgba(5,14,31,.5)}
+ .mbar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;background:var(--nv);color:#fff;padding:8px 12px;min-height:56px}
+ .mbar button{border:0;background:none;color:#fff;min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:10px}
+ .mbar img{height:30px;width:auto}
+ .mbar span{margin-left:auto;font-size:12px;color:var(--sm);text-align:right}
+}
 </style>
 </head>
 <body>
-<style>
-.top{background:var(--pn);border-bottom:1px solid var(--ln)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding:16px 0 8px}
-.brand h1{margin:0;font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;line-height:1.1}
-.brand h1 span{color:var(--ac)}
-.brand p{margin:0;color:var(--mut);font-size:13px}
-.lead{margin:2px 0 12px;font-size:16px;max-width:62ch}
-.row{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px}
-.chip{flex:none;border:1px solid var(--ln);background:var(--pn2);border-radius:20px;padding:8px 14px;min-height:44px;font-size:14px}
-.chip[aria-pressed=true]{background:var(--me);color:var(--meink);border-color:var(--me)}
-.tabs{display:flex;gap:4px;border-top:1px solid var(--ln);padding-top:8px}
-.tab{border:0;background:none;padding:10px 14px;min-height:44px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent}
-.tab[aria-selected=true]{color:var(--ink);border-color:var(--ac)}
-</style>
-<header class="top">
-<div class="wrap">
-<div class="brand"><h1>DiretorIA <span>Digital</span></h1><p>Demonstração com dados fictícios. Não digite dados reais de pessoas.</p></div>
-<p class="lead">Uma equipe de agentes de IA que trabalha na gestão da sua empresa: confere, cobra, avisa antes de vencer e só decide com você. Escolha o seu setor.</p>
-<div class="row" id="setores" role="group" aria-label="Setor"></div>
-<div class="tabs" role="tablist">
-<button class="tab" role="tab" id="t-dia" aria-selected="true" aria-controls="p-dia">Um dia com a equipe</button>
-<button class="tab" role="tab" id="t-ent" aria-selected="false" aria-controls="p-ent">Entreviste a equipe</button>
-</div>
-</div>
-</header>
+<div class="app">
+<aside class="side" id="side" aria-label="Equipe">
+<img class="logo" id="logo" src="https://diretoriadigital.com/logo.png" alt="DiretorIA Digital" width="950" height="252" onerror="this.hidden=true;this.nextElementSibling.style.display='block'">
+<div class="logo-t" id="logoT">DiretorIA <span>Digital</span></div>
+<button class="home" id="homeBtn" aria-current="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Início · Um dia com a equipe</button>
+<label class="sel">Setor da demonstração<select id="selSetor"></select></label>
+<div id="nexoTile"></div>
+<p class="sl">Equipe · clique para entrevistar</p>
+<nav id="lista" aria-label="Agentes"></nav>
+<div class="sf">Quer essa equipe na sua empresa?<br><a href="mailto:lauramonique@diretoriadigital.com">Fale com a Laura Monique</a></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="mainw">
+<header class="mbar"><button id="menu" aria-label="Abrir a equipe" aria-expanded="false" aria-controls="side"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="https://diretoriadigital.com/logo.png" alt="DiretorIA Digital" width="113" height="30"><span id="mSetor"></span></header>
 
 <style>
-.live{background:var(--me);color:var(--meink)}
-.live .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;min-height:56px}
-.live b{flex:none;font-size:13px;letter-spacing:.01em;color:var(--ac)}
-.feed{display:flex;gap:18px;overflow:hidden;font-size:14px}
-.fi{flex:none;display:flex;align-items:center;gap:8px;opacity:.55}
-.fi.now{opacity:1}
-.fi .d{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.fi.now .d{background:var(--ac);animation:pl 1s infinite}
-@keyframes pl{50%{opacity:.2}}
-@media (max-width:640px){.fi:not(.now){display:none}}
-</style>
-<section class="live" id="p-dia-live" aria-label="Acontecendo agora"><div class="wrap"><b>Acontecendo agora</b><div class="feed" id="feed" aria-live="off"></div></div></section>
-
-<style>
-main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 32px}
-.ags{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
-.ag{flex:none;display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--pn);border-radius:12px;padding:8px 14px 8px 8px;min-height:52px;text-align:left}
-.ag[aria-pressed=true]{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
-.ag small{display:block;color:var(--mut);font-size:12px}
-.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;background:var(--c)}
-.pin{font-size:11px;font-weight:600;color:var(--ac)}
-.room{background:var(--pn);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
-.rh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--ln)}
-.rh p{margin:0;color:var(--mut);font-size:13px}
-.msgs{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--bg);min-height:340px}
-.b{max-width:min(640px,94%);background:var(--pn);border:1px solid var(--ln);border-radius:14px 14px 14px 4px;padding:10px 14px}
-.b.me{align-self:flex-end;background:var(--me);color:var(--meink);border-color:var(--me);border-radius:14px 14px 4px 14px}
+.home-v{padding:clamp(20px,4vw,44px) max(4vw,16px) 48px}
+.hw{max-width:780px;margin:0 auto}
+.eyebrow{display:inline-block;margin:0 0 10px;font-size:12px;font-weight:600;color:var(--tld);background:rgba(20,184,166,.1);border:1px solid rgba(20,184,166,.3);border-radius:20px;padding:3px 10px}
+h1{margin:0 0 10px;font-size:clamp(28px,4.4vw,42px);line-height:1.1;letter-spacing:-.02em;font-weight:700}
+h1 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--tld)}
+.lead{margin:0 0 16px;font-size:17px;color:#2B3341;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1px solid var(--ln);background:var(--pn);border-radius:20px;padding:8px 14px;min-height:44px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--nv2);color:#fff;border-color:var(--nv2)}
+.aviso{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--tl);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px}
+.aviso b{display:block;margin-bottom:4px}.aviso p{margin:0 0 6px}
+.linkb{border:0;background:none;color:var(--tld);text-decoration:underline;padding:0;font-weight:600;min-height:32px}
+.dia{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:16px 18px 10px}
+.dh h2{margin:0;font-size:20px}
+.dh span{font-size:13px;color:var(--mut)}
+.now{display:flex;align-items:center;gap:10px;margin:0 18px 6px;padding:9px 12px;border-radius:10px;background:var(--nv);color:#fff;font-size:13.5px;min-height:40px}
+.now b{flex:none;color:var(--tl2);font-weight:600}
+.now .d{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tl2);animation:pl 1.2s infinite}
+.now span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blk{padding:14px 18px;border-top:1px solid var(--ln)}
+.blk:first-child{border-top:0}
+.bh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.bh small{display:block;color:var(--mut);font-size:12px}
+.bb{display:flex;flex-direction:column;gap:8px;padding-left:42px}
+.note{color:var(--mut);font-size:13px;margin:0;padding:12px 18px 16px;border-top:1px solid var(--ln)}
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:18px;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px 18px}
+.next p{margin:2px 0 0;color:var(--mut);font-size:14px;max-width:52ch}
+.btn{border:0;background:var(--tl);color:var(--nv);border-radius:12px;padding:0 18px;min-height:46px;font-weight:700}
+.btn:hover{background:var(--tl2)}
+.cta{background:var(--nv);color:#fff;border-radius:16px;padding:18px;margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.cta b{font-size:17px}.cta a{color:var(--tl2);font-weight:600}
+@media (max-width:560px){.bb{padding-left:0}}
+/* Mensagens (comuns ao dia e à entrevista) */
+.b{max-width:min(640px,96%);background:var(--bg);border:1px solid var(--ln);border-radius:14px 14px 14px 4px;padding:10px 14px}
+.chat .b{background:var(--pn)}
+.b.me{align-self:flex-end;background:var(--nv2);color:#fff;border-color:var(--nv2);border-radius:14px 14px 4px 14px}
 .b p{margin:0 0 6px}.b p:last-child{margin:0}
 .b ul{margin:4px 0;padding-left:18px}
 .wk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
@@ -86,66 +128,78 @@ main{max-width:1100px;margin:0 auto;padding:16px max(4vw,14px) 32px}
 .card.P1{border-left-color:var(--p1)}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--pn2);color:var(--mut)}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.opt{border:1px solid var(--ln);background:var(--pn2);border-radius:10px;padding:8px 12px;min-height:44px;text-align:left}
-.opt:hover{border-color:var(--ac)}
+.opt{border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:8px 12px;min-height:44px;text-align:left}
+.opt:hover{border-color:var(--tl)}
 .done{color:var(--ok);font-weight:600;font-size:13px;margin-top:6px}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
 th,td{text-align:left;padding:5px 10px 5px 0;border-bottom:1px solid var(--ln)}
 th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
-.note{color:var(--mut);font-size:13px;margin:10px 2px 0}
 </style>
-<main>
-<section id="p-dia" role="tabpanel" aria-labelledby="t-dia">
-<div class="ags" id="ags" role="group" aria-label="Agentes"></div>
-<div class="room"><div class="rh" id="rh"></div><div class="msgs" id="msgs" aria-live="polite"></div></div>
-<p class="note">Cenas de exemplo. Os agentes trabalham nos sistemas que a empresa já usa, com os logins guardados num cofre que eles não leem.</p>
+<main class="home-v" id="home">
+<div class="hw">
+<p class="eyebrow">Demonstração</p>
+<h1>Você decide. <em>A DiretorIA executa.</em></h1>
+<p class="lead">Uma equipe de agentes de IA trabalhando na gestão da sua empresa: confere, cobra, avisa antes de vencer e só decide com você. Escolha o seu setor.</p>
+<div class="chips" id="chips" role="group" aria-label="Setor"></div>
+<div class="aviso"><b>Antes de começar</b><p>Esta é uma demonstração com empresa e dados fictícios. As conversas com os agentes usam inteligência artificial. Não digite dados reais de pessoas: nomes de funcionários, clientes ou pacientes, dados de saúde, salário ou documentos. Suas respostas só são guardadas se você autorizar.</p><button class="linkb" data-aviso="1" type="button">Ler o aviso de privacidade</button></div>
+<section class="dia" aria-labelledby="diaT">
+<div class="dh"><h2 id="diaT">Um dia com a equipe</h2><span id="emp"></span></div>
+<div class="now" aria-live="off"><span class="d"></span><b>Acontecendo agora</b><span id="nowTxt"></span></div>
+<div id="tl"></div>
+<p class="note">Cenas de exemplo. Os agentes trabalham nos sistemas que a empresa já usa, com os logins guardados num cofre que eles não leem. Clique nas decisões para ver o que cada um faz depois.</p>
 </section>
-
-<style>
-.ent{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.consent{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;font-size:14px}
-.consent label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px}
-.consent input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--ac);flex:none}
-.cf{display:none;flex-wrap:wrap;gap:8px;margin:4px 0 6px 30px}
-.cf.on{display:flex}
-.cf input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--pn2);min-height:44px}
-.cf button{border:0;background:var(--me);color:var(--meink);border-radius:10px;padding:0 16px;min-height:44px;font-weight:600}
-.linkb{border:0;background:none;color:var(--acd);text-decoration:underline;padding:0}
-.cmp{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--ln);background:var(--pn)}
-.cmp input{flex:1;font-size:16px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--pn2);min-height:44px}
-.cmp button{border:0;background:var(--ac);color:#fff;border-radius:12px;padding:0 18px;font-weight:600;min-height:44px}
-.cmp button:disabled,.cmp input:disabled{opacity:.5}
-.cnt{font-size:12px;color:var(--mut);padding:0 16px 10px;background:var(--pn)}
-.cta{background:var(--me);color:var(--meink);border-radius:14px;padding:16px 18px;margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
-.cta b{font-size:17px}.cta a{color:var(--ac);font-weight:600}
-.typing{color:var(--mut);font-size:13px}
-</style>
-<section id="p-ent" role="tabpanel" aria-labelledby="t-ent" hidden>
-<p class="lead" style="margin-top:0">Cada agente é um candidato à vaga na sua empresa. Ele vai pedir um caso real, e depois mostrar como teria resolvido.</p>
-<div class="ags" id="iags" role="group" aria-label="Escolha quem entrevistar"></div>
-<div class="ent">
-<div class="consent">
-<label><input type="checkbox" id="c1"> <span>Autorizo a DiretorIA Digital a guardar minhas respostas desta entrevista, sem meu nome, para pesquisa e melhoria do produto. <button class="linkb" id="avisoBtn" type="button">Aviso de privacidade</button></span></label>
-<label><input type="checkbox" id="c2"> <span>Quero que a Laura Monique entre em contato comigo.</span></label>
-<form class="cf" id="cf"><input id="cn" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80"><input id="cc" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail" maxlength="120"><button>Enviar contato</button></form>
-<div id="cfmsg" class="typing" aria-live="polite"></div>
-</div>
-<div class="room"><div class="rh" id="irh"></div><div class="msgs" id="imsgs" aria-live="polite"></div>
-<form class="cmp" id="ifm"><input id="iq" autocomplete="off" placeholder="Responda ao candidato…" aria-label="Sua resposta"><button>Enviar</button></form>
-<div class="cnt" id="icnt"></div></div>
-</div>
-</section>
-
+<div class="next"><div><b>Agora, entreviste a equipe</b><p>Cada agente é um candidato à vaga na sua empresa. Ele pede um caso real seu e mostra como teria resolvido.</p></div><button class="btn" data-open="nexo" type="button">Começar pelo NEXO</button></div>
 <div class="cta"><b>Quer essa equipe trabalhando na sua empresa?</b><span>Fale com a Laura Monique: <a href="mailto:lauramonique@diretoriadigital.com">lauramonique@diretoriadigital.com</a></span></div>
+</div>
 </main>
 
 <style>
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.chat{display:flex;flex-direction:column;height:100dvh}
+.ch{display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);background:var(--pn);border-bottom:1px solid var(--ln)}
+.ch p{margin:0;color:var(--mut);font-size:13px}
+.consent{background:var(--pn);border-bottom:1px solid var(--ln);padding:0 max(3vw,14px);font-size:14px}
+.consent summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px;display:flex;align-items:center}
+.consent label{display:flex;gap:10px;align-items:flex-start;padding:4px 0;min-height:40px}
+.consent input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--tl);flex:none}
+.cf{display:none;flex-wrap:wrap;gap:8px;margin:4px 0 6px 30px}
+.cf.on{display:flex}
+.cf input{flex:1 1 200px;font-size:16px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);min-height:44px}
+.cf button{border:0;background:var(--nv2);color:#fff;border-radius:10px;padding:0 16px;min-height:44px;font-weight:600}
+#cfmsg{padding-bottom:8px}
+.mw{flex:1;overflow-y:auto;background:var(--bg)}
+.msgs{display:flex;flex-direction:column;gap:10px;max-width:820px;margin:0 auto;padding:18px max(3vw,14px)}
+.cmp{display:flex;gap:8px;padding:12px max(3vw,14px) 6px;background:var(--pn);border-top:1px solid var(--ln)}
+.cmp input{flex:1;font-size:16px;padding:10px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--bg);min-height:46px}
+.cmp button{border:0;background:var(--tl);color:var(--nv);border-radius:12px;padding:0 18px;font-weight:700;min-height:46px}
+.cmp button:disabled,.cmp input:disabled{opacity:.5}
+.cnt{font-size:12px;color:var(--mut);padding:0 max(3vw,14px) 10px;background:var(--pn)}
+.typing{color:var(--mut);font-size:13px}
+.typing::after{content:'';animation:dots 1.2s steps(4) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@media (max-width:860px){.chat{height:calc(100dvh - 56px)}}
+</style>
+<section class="chat" id="chat" hidden aria-label="Entrevista">
+<div class="ch" id="ch"></div>
+<details class="consent" id="consent" open><summary>Privacidade e contato</summary>
+<label><input type="checkbox" id="c1"> <span>Autorizo a DiretorIA Digital a guardar minhas respostas desta entrevista, sem meu nome, para pesquisa e melhoria do produto. <button class="linkb" data-aviso="1" type="button">Aviso de privacidade</button></span></label>
+<label><input type="checkbox" id="c2"> <span>Quero que a Laura Monique entre em contato comigo.</span></label>
+<form class="cf" id="cf"><input id="cn" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80"><input id="cc" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail" maxlength="120"><button>Enviar contato</button></form>
+<div id="cfmsg" class="typing" aria-live="polite"></div>
+</details>
+<div class="mw" id="mw"></div>
+<form class="cmp" id="ifm"><input id="iq" autocomplete="off" placeholder="Responda ao candidato…" aria-label="Sua resposta"><button>Enviar</button></form>
+<div class="cnt" id="icnt"></div>
+</section>
+</div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(5,14,31,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
 .modal.on{display:flex}
-.mbox{background:var(--pn);color:var(--ink);border-radius:14px;max-width:620px;max-height:85vh;overflow:auto;padding:20px 22px;font-size:14px}
+.mbox{background:var(--pn);color:var(--ink);border-radius:16px;max-width:620px;max-height:85vh;overflow:auto;padding:20px 22px;font-size:14px}
 .mbox h2{margin:0 0 10px;font-size:20px}.mbox p{margin:0 0 10px}
-.mbox button{border:0;background:var(--me);color:var(--meink);border-radius:10px;padding:0 18px;min-height:44px;font-weight:600}
+.mbox button{border:0;background:var(--nv2);color:#fff;border-radius:10px;padding:0 18px;min-height:44px;font-weight:600}
 </style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox">
 <h2 id="mt">Aviso de privacidade</h2>
@@ -164,7 +218,6 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 /* URL da função "entrevista" no Supabase. Vazio = só modo guiado. */
 const CFG={fn:'https://pjdhqssuerlcwpjidbmc.supabase.co/functions/v1/entrevista'};
 
-const CONTATO='lauramonique@diretoriadigital.com';
 const ag=(id,nm,mo,c,vaga,apres,so,ok,nunca,gq,go,ex)=>({id,nm,mo,c,vaga,apres,so,ok,nunca,gq,go,ex});
 const A=[
 ag('nexo','NEXO','NX','#c2410c','Coordenação','Sou o NEXO, candidato a coordenador da sua equipe. Eu sei o que cada área está fazendo, cobro o que está parado e te entrego, uma vez por dia, só o que precisa da sua decisão.',
@@ -220,14 +273,34 @@ distribuidora:{nm:'Distribuidora',emp:'Distribuidora Boa Rota',
   elo:[t('<p>Li o contrato novo do Supermercado Bom Preço: multa de 2% por entrega atrasada e pagamento em 45 dias. Montei a ficha e criei os alertas.</p>'),d('P2','O contrato pede seguro de carga','A. Sem a apólice, o primeiro pagamento trava.',[['A','Peça cotação de seguro','<p>Pedi ao LASTRO três cotações. Te trago o comparativo.</p>'],['B','Já temos apólice','<p>Me manda a apólice que eu confiro a cobertura com o contrato.</p>']])],
   vertice:[t('<p>14 clientes não compram há mais de 60 dias. 5 deles compravam toda semana.</p>'),d('P2','Contato com os 5 maiores','A. Uma mensagem com o último pedido de referência.',[['A','Prepare a mensagem','<p>Rascunho pronto para cada um. Te mostro antes de sair.</p>'],['B','Eu ligo','<p>Montei a lista com o último pedido de cada um.</p>']])]}}};
 
+const CONTATO='lauramonique@diretoriadigital.com';
+/* Identidade visual de cada agente: função completa, cor, cor do símbolo e símbolo próprio */
+const V={
+ nexo:{fn:'Coordenação Gerencial',c:'#14B8A6',i:'#050E1F',ic:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="15.5" r="1.6"/><circle cx="5" cy="15.5" r="1.6"/><path d="M12 9V5.6M14.6 13.5l3 1.2M9.4 13.5l-3 1.2"/>'},
+ pulso:{fn:'Pessoas & Rotinas',c:'#F2665A',i:'#fff',ic:'<path d="M3 12h4l2.2-5 4.4 10 2.2-5H21"/>'},
+ lastro:{fn:'Administrativo & Financeiro',c:'#5B6CF0',i:'#fff',ic:'<path d="M6 19v-4M12 19V9M18 19V5"/>'},
+ vertice:{fn:'Comercial & Expansão',c:'#F2A93B',i:'#050E1F',ic:'<path d="M4 18l6-7 4 3 6-8"/><path d="M15 6h5v5"/>'},
+ elo:{fn:'Contratos & Conformidade',c:'#B07CF0',i:'#050E1F',ic:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'}};
+const ORDEM=[['nexo','07:00'],['pulso','07:20'],['lastro','08:05'],['elo','09:30'],['vertice','10:15']];
+
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hhmm=()=>{const x=new Date();return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
-let setor='limpeza',cur='nexo',fi=0,timer=null;const done={},extra={};
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let setor='limpeza',fi=0,view='home',lastFocus=null;const done={},extra={};let act={},live='';
 
-function av(a){return `<span class="av" style="--c:${a.c}">${a.mo}</span>`}
-function agRow(el,sel,attr){el.innerHTML=A.map(a=>`<button class="ag" ${attr}="${a.id}" aria-pressed="${a.id===sel}">${av(a)}<span>${a.nm}${a.id==='nexo'?' <span class="pin">Coordenador</span>':''}<small>${a.vaga}</small></span></button>`).join('')}
+function av(a,cls){const v=V[a.id];return `<span class="av ${cls||''}" style="--c:${v.c};--i:${v.i}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v.ic}</svg></span>`}
 
+/* ---------- Lateral: equipe ---------- */
+function prev(id){return act[id]?`<i class="${id===live?'on':''}"></i>${esc(act[id])}`:esc(V[id].fn)}
+function renderSide(){const cur=view==='home'?'':view;
+ $('homeBtn').setAttribute('aria-current',view==='home');
+ const n=G.nexo;
+ $('nexoTile').innerHTML=`<button class="tile" data-open="nexo" aria-current="${cur==='nexo'}">${av(n,'lg')}<span class="badge" aria-hidden="true">★</span><span class="tx"><b>NEXO</b><em>${V.nexo.fn}</em><small id="pv-nexo">${prev('nexo')}</small></span></button>`;
+ $('lista').innerHTML=A.filter(a=>a.id!=='nexo').map(a=>`<button class="it" data-open="${a.id}" aria-current="${cur===a.id}">${av(a)}<span class="tx"><b>${a.nm}</b><em>${V[a.id].fn}</em><small id="pv-${a.id}">${prev(a.id)}</small></span></button>`).join('')}
+function updPrev(){A.forEach(a=>{const el=$('pv-'+a.id);if(el)el.innerHTML=prev(a.id)})}
+
+/* ---------- Início: um dia com a equipe ---------- */
 function M(m,key){
  if(m.k==='w')return `<div class="wk"><span class="d"></span>${m.x}</div>`;
  if(m.k==='me')return `<div class="b me">${esc(m.x)}</div>`;
@@ -236,75 +309,91 @@ function M(m,key){
  if(m.k==='d'){const ch=done[key];return `<div class="b card ${m.p}"><p><span class="tag">${m.p}</span><span class="tag">Decisão para você</span></p><p><b>${m.ti}</b></p><p>${/^Contexto/.test(m.rec)?'':'Recomendo: '}${m.rec}</p>${ch?`<div class="done">Você escolheu ${ch}</div>`:`<div class="opts">${m.o.map(o=>`<button class="opt" data-dk="${key}" data-o="${o[0]}">${o[0]}) ${o[1]}</button>`).join('')}</div>`}</div>`}
  return '';
 }
-function renderDia(){
- agRow($('ags'),cur,'data-ag');
- const a=G[cur],s=S[setor];
- $('rh').innerHTML=`${av(a)}<div><b>${a.nm}</b> · ${a.vaga}<p>${a.id==='nexo'?'Coordena a equipe e enxerga o trabalho de todos':'Trabalha para '+s.emp}</p></div>`;
- const ms=s.ag[cur],ex=extra[setor+cur]||[];
- $('msgs').innerHTML=ms.map((m,i)=>M(m,setor+'|'+cur+'|'+i)).join('')+ex.map(m=>M(m)).join('');
-}
-function renderFeed(){
- const f=S[setor].feed,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(red){$('feed').innerHTML=f.slice(0,3).map(x=>`<span class="fi"><span class="d"></span>${x}</span>`).join('');return}
- const n=f.length,items=[f[(fi+n-2)%n],f[(fi+n-1)%n],f[fi%n]];
- $('feed').innerHTML=items.map((x,i)=>`<span class="fi${i===2?' now':''}"><span class="d"></span>${x}</span>`).join('');
-}
-function setSetor(id,push){if(!S[id])return;setor=id;
- $('setores').innerHTML=Object.entries(S).map(([k,v])=>`<button class="chip" data-st="${k}" aria-pressed="${k===setor}">${v.nm}</button>`).join('');
- fi=0;renderFeed();renderDia();if(ient)startEnt(ient.id);
- if(push&&location.hash.slice(1)!==id)location.hash=id}
+function renderDia(){const s=S[setor];
+ $('emp').textContent=s.emp+' · empresa fictícia';
+ $('tl').innerHTML=ORDEM.map(([id,h])=>{const a=G[id],ms=s.ag[id]||[],ex=extra[setor+id]||[];
+  return `<article class="blk"><div class="bh">${av(a,'sm')}<div><b>${a.nm}</b> · ${V[id].fn}<small>${h}</small></div></div><div class="bb">${ms.map((m,i)=>M(m,setor+'|'+id+'|'+i)).join('')}${ex.map(m=>M(m)).join('')}</div></article>`}).join('')}
+function tick(){const f=S[setor].feed,x=f[fi%f.length],[nm,acao]=x.split(' · '),a=A.find(z=>z.nm===nm);
+ $('nowTxt').textContent=x;if(a){act[a.id]=acao;live=a.id}updPrev()}
 
-/* ---------- Entrevista ---------- */
-let ient=null,hist=[],turns=0,mode='guia',sessao=Math.random().toString(36).slice(2,12),busy=false;const LIM=15;
-function iRow(){agRow($('iags'),ient?ient.id:'','data-ia')}
-function bubble(html,me){const el=document.createElement('div');el.className='b'+(me?' me':'');el.innerHTML=html;$('imsgs').appendChild(el);el.scrollIntoView({block:'nearest'});return el}
+/* ---------- Setor ---------- */
+function setSetor(id,push){if(!S[id])return;setor=id;
+ $('chips').innerHTML=Object.entries(S).map(([k,v])=>`<button class="chip" data-st="${k}" aria-pressed="${k===setor}">${v.nm}</button>`).join('');
+ $('selSetor').innerHTML=Object.entries(S).map(([k,v])=>`<option value="${k}"${k===setor?' selected':''}>${v.nm}</option>`).join('');
+ $('mSetor').textContent=S[id].nm;
+ act={};live='';S[id].feed.forEach(x=>{const [nm,acao]=x.split(' · '),a=A.find(z=>z.nm===nm);if(a&&!act[a.id])act[a.id]=acao});
+ fi=0;renderSide();renderDia();tick();
+ resetConv();if(view!=='home')openAgent(view);
+ if(push)history.replaceState(null,'','?setor='+id)}
+
+/* ---------- Navegação e menu do celular ---------- */
+function drawer(on){$('side').classList.toggle('open',on);$('scrim').classList.toggle('on',on);$('menu').setAttribute('aria-expanded',on)}
+function goHome(){saveScroll();view='home';$('home').hidden=false;$('chat').hidden=true;renderSide();drawer(false);window.scrollTo(0,0)}
+
+/* ---------- Entrevista: uma conversa por agente ---------- */
+const LIM=15,sessao=Math.random().toString(36).slice(2,12);let conv={};
+function resetConv(){conv={};$('mw').innerHTML=''}
+function C(){return conv[view]}
+function saveScroll(){}
+function openAgent(id){if(!G[id])return;view=id;const a=G[id];
+ $('home').hidden=true;$('chat').hidden=false;renderSide();drawer(false);
+ $('ch').innerHTML=`${av(a)}<div><b>${a.nm} · ${V[id].fn}</b><p>Candidato à vaga · ${S[setor].nm}</p></div>`;
+ let c=conv[id];
+ if(!c){const el=document.createElement('div');el.className='msgs';el.setAttribute('aria-live','polite');$('mw').appendChild(el);
+  c=conv[id]={a,el,hist:[],turns:0,mode:CFG.fn?'ia':'guia',busy:false};startEnt(c)}
+ Object.values(conv).forEach(x=>x.el.hidden=x!==c);
+ counter();$('mw').scrollTop=$('mw').scrollHeight}
+function bubble(c,html,me){const el=document.createElement('div');el.className='b'+(me?' me':'');el.innerHTML=html;c.el.appendChild(el);if(C()===c)$('mw').scrollTop=$('mw').scrollHeight;return el}
 function paras(txt){return String(txt).split(/\n+/).filter(Boolean).map(p=>`<p>${esc(p)}</p>`).join('')}
-function counter(){$('icnt').textContent=mode==='ia'?`${turns} de ${LIM} respostas`:'Modo guiado: escolha uma das opções';const off=mode!=='ia'||turns>=LIM||busy;$('iq').disabled=off;$('ifm').querySelector('button').disabled=off}
+function counter(){const c=C();if(!c)return;$('icnt').textContent=c.mode==='ia'?`${c.turns} de ${LIM} respostas`:'Modo guiado: escolha uma das opções';const off=c.mode!=='ia'||c.turns>=LIM||c.busy;$('iq').disabled=off;$('ifm').querySelector('button').disabled=off}
 async function callFn(body){if(!CFG.fn)throw new Error('sem config');
  const r=await fetch(CFG.fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok)throw new Error('http '+r.status);return r.json()}
-async function startEnt(id){ient=G[id];hist=[];turns=0;iRow();$('imsgs').innerHTML='';
- $('irh').innerHTML=`${av(ient)}<div><b>${ient.nm}</b> · candidato à vaga de ${ient.vaga.toLowerCase()}<p>${S[setor].nm}</p></div>`;
- mode=CFG.fn?'ia':'guia';busy=true;counter();
- if(mode==='ia'){const ty=bubble('<span class="typing">Digitando…</span>');
-  try{const j=await callFn({acao:'conversa',setor,agente:id,mensagens:[],sessao,salvar:false});ty.innerHTML=paras(j.texto);hist.push({role:'assistant',content:j.texto});busy=false;counter();return}
-  catch(e){ty.remove();mode='guia'}}
- busy=false;guided();counter()}
-function guided(){const a=ient;bubble(`<p>${a.apres}</p><p>Antes de te dizer o que eu faria, posso entender onde dói?</p>`);
- const q=bubble(`<p><b>${a.gq}</b></p><div class="opts">${a.go.map((o,i)=>`<button class="opt" data-go="${i}">${o[0]}</button>`).join('')}</div>`);q.dataset.q='1'}
-function guidedAnswer(i){const a=ient,o=a.go[i];document.querySelectorAll('[data-q] .opts').forEach(x=>x.remove());bubble(esc(o[0]),true);
+async function startEnt(c){
+ if(c.mode==='ia'){c.busy=true;counter();const ty=bubble(c,'<span class="typing">Digitando</span>');
+  try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:false});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});c.busy=false;counter();return}
+  catch(e){ty.remove();c.mode='guia';c.busy=false}}
+ guided(c);counter()}
+function guided(c){const a=c.a;bubble(c,`<p>${a.apres}</p><p>Antes de te dizer o que eu faria, posso entender onde dói?</p>`);
+ const q=bubble(c,`<p><b>${a.gq}</b></p><div class="opts">${a.go.map((o,i)=>`<button class="opt" data-go="${i}">${o[0]}</button>`).join('')}</div>`);q.dataset.q='1'}
+function guidedAnswer(c,i){const a=c.a,o=a.go[i];c.el.querySelectorAll('[data-q] .opts').forEach(x=>x.remove());bubble(c,esc(o[0]),true);
  if(CFG.fn&&$('c1').checked)callFn({acao:'resposta',setor,agente:a.id,sessao,salvar:true,texto:o[0]}).catch(()=>{});
- bubble(`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
-async function send(v){if(busy||turns>=LIM)return;busy=true;turns++;bubble(esc(v),true);hist.push({role:'user',content:v});counter();
- const ty=bubble('<span class="typing">Digitando…</span>');
- try{const j=await callFn({acao:'conversa',setor,agente:ient.id,mensagens:hist,sessao,salvar:$('c1').checked});ty.innerHTML=paras(j.texto);hist.push({role:'assistant',content:j.texto});
-  if(turns>=LIM)bubble(`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
- catch(e){ty.remove();hist.pop();turns--;mode='guia';bubble('<p>Vou seguir pelas opções daqui em diante.</p>');guided()}
- busy=false;counter()}
+ bubble(c,`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
+async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bubble(c,esc(v),true);c.hist.push({role:'user',content:v});counter();
+ const ty=bubble(c,'<span class="typing">Digitando</span>');
+ try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});
+  if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
+ catch(e){ty.remove();c.hist.pop();c.turns--;c.mode='guia';bubble(c,'<p>Vou seguir pelas opções daqui em diante.</p>');guided(c)}
+ c.busy=false;counter()}
 
 /* ---------- Eventos ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if(x.st){setSetor(x.st,true);return}
- if(x.ag){cur=x.ag;renderDia();return}
- if(x.ia){startEnt(x.ia);return}
- if(x.go!==undefined){guidedAnswer(+x.go);return}
+ if(x.open){openAgent(x.open);return}
+ if(x.go!==undefined){const c=C();if(c)guidedAnswer(c,+x.go);return}
  if(x.dk){const [st,ai,i]=x.dk.split('|'),m=S[st].ag[ai][+i],o=m.o.find(z=>z[0]===x.o);done[x.dk]=o[0]+': '+o[1];
   (extra[st+ai]=extra[st+ai]||[]).push({k:'me',x:o[1]},t(o[2].replace('{agora}',hhmm())));renderDia();return}
- if(b.id==='t-dia'||b.id==='t-ent'){const ent=b.id==='t-ent';$('t-dia').setAttribute('aria-selected',!ent);$('t-ent').setAttribute('aria-selected',ent);$('p-dia').hidden=ent;$('p-ent').hidden=!ent;$('p-dia-live').hidden=ent;if(ent&&!ient)startEnt('lastro');return}
- if(b.id==='avisoBtn'){$('modal').classList.add('on');$('mclose').focus();return}
- if(b.id==='mclose'){$('modal').classList.remove('on');$('avisoBtn').focus();return}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('on')){$('modal').classList.remove('on');$('avisoBtn').focus()}});
+ if(x.aviso){lastFocus=b;$('modal').classList.add('on');$('mclose').focus();return}
+ if(b.id==='mclose'){$('modal').classList.remove('on');if(lastFocus)lastFocus.focus();return}
+ if(b.id==='homeBtn'){goHome();return}
+ if(b.id==='menu'){drawer(!$('side').classList.contains('open'));return}});
+$('scrim').addEventListener('click',()=>drawer(false));
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
+ if($('modal').classList.contains('on')){$('modal').classList.remove('on');if(lastFocus)lastFocus.focus()}
+ else if($('side').classList.contains('open')){drawer(false);$('menu').focus()}});
+$('selSetor').addEventListener('change',e=>setSetor(e.target.value,true));
 $('c2').addEventListener('change',e=>$('cf').classList.toggle('on',e.target.checked));
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const nome=$('cn').value.trim(),contato=$('cc').value.trim();
  if(!nome||!contato){$('cfmsg').textContent='Preencha o nome e o contato.';return}
  if(!CFG.fn){$('cfmsg').textContent='Nesta prévia nada é enviado. Escreva para '+CONTATO+'.';return}
  try{await callFn({acao:'contato',nome,contato,setor});$('cfmsg').textContent='Recebido. A Laura vai entrar em contato.';$('cf').reset()}
  catch(err){$('cfmsg').textContent='Não consegui enviar agora. Escreva para '+CONTATO+'.'}});
-$('ifm').addEventListener('submit',e=>{e.preventDefault();const v=$('iq').value.trim().slice(0,1000);if(!v)return;$('iq').value='';send(v)});
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(S[h]&&h!==setor)setSetor(h,false)});
+$('ifm').addEventListener('submit',e=>{e.preventDefault();const c=C();const v=$('iq').value.trim().slice(0,1000);if(!c||!v)return;$('iq').value='';send(c,v)});
 
-const h0=location.hash.slice(1);setSetor(S[h0]?h0:'limpeza',false);
-timer=setInterval(()=>{if(!document.hidden&&!$('p-dia').hidden){fi++;renderFeed()}},2600);
+/* Setor pelo link: ?setor=escola (ou #escola, links antigos) */
+const q0=new URLSearchParams(location.search).get('setor')||location.hash.slice(1);
+setSetor(S[q0]?q0:'limpeza',false);
+if(!red)setInterval(()=>{if(!document.hidden){fi++;tick()}},2800);
 }
 </script>
 </body>
