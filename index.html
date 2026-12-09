@@ -175,8 +175,10 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 .cmp button:disabled,.cmp input:disabled{opacity:.5}
 .cnt{font-size:12px;color:var(--mut);padding:0 max(3vw,14px) 10px;background:var(--pn)}
 .typing{color:var(--mut);font-size:13px}
-.typing::after{content:'';animation:dots 1.2s steps(4) infinite}
-@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.dots{display:inline-flex;gap:4px;align-items:center;height:22px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mut);opacity:.25;animation:fd 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes fd{30%{opacity:1}}
 @media (max-width:860px){.chat{height:calc(100dvh - 56px)}}
 </style>
 <section class="chat" id="chat" hidden aria-label="Entrevista">
@@ -292,7 +294,7 @@ let setor='limpeza',fi=0,view='home',lastFocus=null;const done={},extra={};let a
 function av(a,cls){const v=V[a.id];return `<span class="av ${cls||''}" style="--c:${v.c};--i:${v.i}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${v.ic}</svg></span>`}
 
 /* ---------- Lateral: equipe ---------- */
-function prev(id){return act[id]?`<i class="${id===live?'on':''}"></i>${esc(act[id])}`:esc(V[id].fn)}
+function prev(id){return act[id]?`<i class="${id===live?'on':''}"></i>${esc(act[id])}`:'<i></i>pronto para a entrevista'}
 function renderSide(){const cur=view==='home'?'':view;
  $('homeBtn').setAttribute('aria-current',view==='home');
  const n=G.nexo;
@@ -350,7 +352,7 @@ async function callFn(body){if(!CFG.fn)throw new Error('sem config');
  const r=await fetch(CFG.fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok)throw new Error('http '+r.status);return r.json()}
 async function startEnt(c){
- if(c.mode==='ia'){c.busy=true;counter();const ty=bubble(c,'<span class="typing">Digitando</span>');
+ if(c.mode==='ia'){c.busy=true;counter();const ty=bubble(c,'<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>');
   try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:false});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});c.busy=false;counter();return}
   catch(e){ty.remove();c.mode='guia';c.busy=false}}
  guided(c);counter()}
@@ -360,7 +362,7 @@ function guidedAnswer(c,i){const a=c.a,o=a.go[i];c.el.querySelectorAll('[data-q]
  if(CFG.fn&&$('c1').checked)callFn({acao:'resposta',setor,agente:a.id,sessao,salvar:true,texto:o[0]}).catch(()=>{});
  bubble(c,`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
 async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bubble(c,esc(v),true);c.hist.push({role:'user',content:v});counter();
- const ty=bubble(c,'<span class="typing">Digitando</span>');
+ const ty=bubble(c,'<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>');
  try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});
   if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
  catch(e){ty.remove();c.hist.pop();c.turns--;c.mode='guia';bubble(c,'<p>Vou seguir pelas opções daqui em diante.</p>');guided(c)}
