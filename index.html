@@ -87,7 +87,7 @@ a{color:var(--tld)}
 <div id="nexoTile"></div>
 <p class="sl">Equipe · clique para entrevistar</p>
 <nav id="lista" aria-label="Agentes"></nav>
-<div class="sf">Quer essa equipe na sua empresa?<br><a href="mailto:lauramonique@diretoriadigital.com">Fale com a Laura Monique</a></div>
+<div class="sf">Quer essa equipe na sua empresa?<br><a href="https://wa.me/5589981106094?text=Ol%C3%A1!%20Vi%20a%20demo%20da%20DiretorIA%20Digital%20e%20quero%20agendar%20o%20diagn%C3%B3stico." target="_blank" rel="noopener">Agendar diagnóstico no WhatsApp</a></div>
 </aside>
 <div class="scrim" id="scrim"></div>
 
@@ -128,7 +128,19 @@ h1 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--tld)}
 .btn{border:0;background:var(--tl);color:var(--nv);border-radius:12px;padding:0 18px;min-height:46px;font-weight:700}
 .btn:hover{background:var(--tl2)}
 .cta{background:var(--nv);color:#fff;border-radius:16px;padding:18px;margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
-.cta b{font-size:17px}.cta a{color:var(--tl2);font-weight:600}
+.cta b{display:block;font-size:17px;margin-bottom:2px}.cta span{color:#C9D2DE;font-size:14px}.cta span a{color:var(--tl2);font-weight:600}
+.btn.wa{display:inline-flex;align-items:center;text-decoration:none}
+.critok{margin:8px 0 0;font-size:14px;color:var(--ok);min-height:1px}
+.tag.P1{background:var(--p1);color:#fff}
+.hcta{margin-left:auto;flex:none;background:var(--tl);color:var(--nv);text-decoration:none;font-weight:700;font-size:14px;border-radius:10px;padding:10px 14px}
+.hcta:hover{background:var(--tl2)}
+.hcta .sm{display:none}
+@media (max-width:560px){.hcta{font-size:13px;padding:8px 12px}.hcta .lg{display:none}.hcta .sm{display:inline}.ctab{padding:6px 0 8px;font-size:13px}}
+.cht{min-width:0}
+.ctab{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0 10px;border-top:1px solid var(--ln)}
+.ctab .linkb{font-weight:600}
+.ctab .cf{flex-basis:100%;margin:4px 0 0}.ctab #cfmsg{flex-basis:100%;padding-bottom:0}.ctab small{flex-basis:100%;color:var(--mut);font-size:12px}
+.ctab:not(:has(.cf.on)) small{display:none}
 @media (max-width:560px){.bb{padding-left:0}}
 /* Mensagens (comuns ao dia e à entrevista) */
 .b{max-width:min(640px,96%);background:var(--bg);border:1px solid var(--ln);border-radius:14px 14px 14px 4px;padding:10px 14px}
@@ -156,7 +168,7 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 <h1>Você decide. <em>A DiretorIA executa.</em></h1>
 <p class="lead">Uma equipe de agentes de IA trabalhando na gestão da sua empresa: confere, cobra, avisa antes de vencer e só decide com você. Escolha o seu setor.</p>
 <div class="chips" id="chips" role="group" aria-label="Setor"></div>
-<div class="crit"><b id="critT">Na sua empresa, quando prazo e qualidade entram em conflito, o que vem primeiro?</b><span>Opcional. Os agentes usam a sua resposta ao resolver o seu caso.</span><div class="chips" id="crits" role="group" aria-labelledby="critT"></div></div>
+<div class="crit"><b id="critT">Na sua empresa, quando prazo e qualidade entram em conflito, o que vem primeiro?</b><span>Opcional. Os agentes usam a sua resposta ao resolver o seu caso.</span><div class="chips" id="crits" role="group" aria-labelledby="critT"></div><p class="critok" id="critOk" aria-live="polite"></p></div>
 <div class="aviso"><b>Antes de começar</b><p>Esta é uma demonstração com empresa e dados fictícios. As conversas com os agentes usam inteligência artificial. Não digite dados reais de pessoas: nomes de funcionários, clientes ou pacientes, dados de saúde, salário ou documentos. Suas respostas só são guardadas se você autorizar.</p><button class="linkb" data-aviso="1" type="button">Ler o aviso de privacidade</button></div>
 <section class="dia" aria-labelledby="diaT">
 <div class="dh"><h2 id="diaT">Um dia com a equipe</h2><span id="emp"></span></div>
@@ -165,7 +177,7 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 <p class="note">Cenas de exemplo. Os agentes trabalham nos sistemas que a empresa já usa, com os logins guardados num cofre que eles não leem. Clique nas decisões para ver o que cada um faz depois.</p>
 </section>
 <div class="next"><div><b>Agora, entreviste a equipe</b><p>Cada agente é um candidato à vaga na sua empresa. Ele pede um caso real seu e mostra como teria resolvido.</p></div><button class="btn" data-open="nexo" type="button">Começar pelo NEXO</button></div>
-<div class="cta"><b>Quer essa equipe trabalhando na sua empresa?</b><span>Fale com a Laura Monique: <a href="mailto:lauramonique@diretoriadigital.com">lauramonique@diretoriadigital.com</a></span></div>
+<div class="cta"><div><b>Quer essa equipe trabalhando na sua empresa?</b><span>Agende um diagnóstico com a Laura Monique. Ou escreva para <a href="mailto:lauramonique@diretoriadigital.com">lauramonique@diretoriadigital.com</a>.</span></div><a class="btn wa" href="https://wa.me/5589981106094?text=Ol%C3%A1!%20Vi%20a%20demo%20da%20DiretorIA%20Digital%20e%20quero%20agendar%20o%20diagn%C3%B3stico." target="_blank" rel="noopener">Agendar diagnóstico no WhatsApp</a></div>
 </div>
 </main>
 
@@ -198,12 +210,13 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 </style>
 <section class="chat" id="chat" hidden aria-label="Entrevista">
 <div class="ch" id="ch"></div>
-<details class="consent" id="consent" open><summary>Privacidade e contato</summary>
+<details class="consent" id="consent" open><summary>Privacidade</summary>
 <label><input type="checkbox" id="c1"> <span>Autorizo a DiretorIA Digital a guardar minhas respostas desta entrevista, sem meu nome, para pesquisa e melhoria do produto. <button class="linkb" data-aviso="1" type="button">Aviso de privacidade</button></span></label>
-<label><input type="checkbox" id="c2"> <span>Quero que a Laura Monique entre em contato comigo.</span></label>
-<form class="cf" id="cf"><input id="cn" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80"><input id="cc" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail" maxlength="120"><button>Enviar contato</button></form>
-<div id="cfmsg" class="typing" aria-live="polite"></div>
 </details>
+<div class="consent ctab"><span>Prefere que a Laura Monique te chame?</span><button class="linkb" id="cfBtn" type="button" aria-expanded="false" aria-controls="cf">Deixar meu contato</button>
+<form class="cf" id="cf"><input id="cn" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80"><input id="cc" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail" maxlength="120"><button>Enviar contato</button></form><small>Seu nome e contato são usados só para responder ao seu pedido, como explica o aviso de privacidade.</small>
+<div id="cfmsg" class="typing" aria-live="polite"></div>
+</div>
 <div class="mw" id="mw"></div>
 <form class="cmp" id="ifm"><input id="iq" autocomplete="off" placeholder="Responda ao candidato…" aria-label="Sua resposta"><button>Enviar</button></form>
 <div class="cnt" id="icnt"></div>
@@ -279,7 +292,7 @@ escola:{nm:'Escola',emp:'Colégio Horizonte',
 clinica:{nm:'Clínica ou hospital',emp:'Clínica Vida Plena',
  feed:['NEXO · anotando a reunião de coordenadores','LASTRO · conferindo o repasse do convênio Saúde Mais','LASTRO · separando 7 guias glosadas','PULSO · conferindo a escala de plantões do fim de semana','ELO · verificando a validade do alvará sanitário','VÉRTICE · organizando a proposta de credenciamento'],
  ag:{nexo:[w('Entrei na reunião de coordenadores às 8h e anotei tudo.'),t('<p>Ata pronta: 5 decisões e 7 ações, cada uma com responsável e prazo. Já cobrei 2 ações que venceram ontem.</p>'),d('P2','Enviar a ata aos coordenadores','A. Todos estavam na reunião.',[['A','Pode enviar','<p>Enviada às {agora}. Acompanho cada ação até o prazo.</p>'],['B','Quero revisar','<p>Deixei no seu e-mail como rascunho.</p>']])],
-  pulso:[t('<p>O plantão noturno de sábado na recepção está descoberto: a titular está de folga aprovada.</p>'),t('<p>Pela regra de cobertura, a Carla pode cobrir: mesma função e folga no domingo.</p>'),d('P1','Convidar a Carla para cobrir o sábado','A. É a única dentro da regra.',[['A','Pode convidar','<p>Convite enviado. Confirmo assim que ela responder.</p>'],['B','Vou ver outra pessoa','<p>Ok. O posto segue como P1 até você me dizer quem cobre.</p>']])],
+  pulso:[t('<p>O plantão noturno de sábado na recepção está descoberto: a titular está de folga aprovada.</p>'),t('<p>Pela regra de cobertura, a Carla pode cobrir: mesma função e folga no domingo.</p>'),d('P1','Convidar a Carla para cobrir o sábado','A. É a única dentro da regra.',[['A','Pode convidar','<p>Convite enviado. Confirmo assim que ela responder.</p>'],['B','Vou ver outra pessoa','<p>Ok. O posto segue como urgente até você me dizer quem cobre.</p>']])],
   lastro:[t('<p>O convênio Saúde Mais pagou R$ 18.240,00 de novembro. Faltaram R$ 2.310,00 em 7 guias glosadas.</p>'),t('<p>Separei as guias com o motivo de cada glosa. Em 5 delas faltou assinatura, e dá para recorrer.</p>'),d('P2','Recurso das 5 glosas','A. Estão dentro do prazo do convênio.',[['A','Prepare o recurso','<p>Recurso pronto para você revisar antes de enviar.</p>'],['B','Vou conferir antes','<p>Deixei as guias separadas na pasta Faturamento / Novembro.</p>']])],
   elo:[t('<p>O alvará sanitário vence em 40 dias. Levantei os documentos da renovação, e o responsável técnico confirmou a data da vistoria.</p>')],
   vertice:[t('<p>A operadora Vida Total abriu credenciamento para cardiologia. Prazo: 20/12.</p>'),t('<p>Listei os 9 documentos. O ELO confirmou 8 válidos; falta o registro atualizado de um médico.</p>'),d('P2','Seguir com o credenciamento?','A. A especialidade já é atendida aqui.',[['A','Sim, pode seguir','<p>Pedi o registro ao médico e reservei o prazo na agenda.</p>'],['B','Agora não','<p>Registrado com o motivo. Te aviso se abrir de novo.</p>']])]}},
@@ -292,6 +305,8 @@ distribuidora:{nm:'Distribuidora',emp:'Distribuidora Boa Rota',
   vertice:[t('<p>14 clientes não compram há mais de 60 dias. 5 deles compravam toda semana.</p>'),d('P2','Contato com os 5 maiores','A. Uma mensagem com o último pedido de referência.',[['A','Prepare a mensagem','<p>Rascunho pronto para cada um. Te mostro antes de sair.</p>'],['B','Eu ligo','<p>Montei a lista com o último pedido de cada um.</p>']])]}}};
 
 const CONTATO='lauramonique@diretoriadigital.com';
+const WA='https://wa.me/5589981106094?text=Ol%C3%A1!%20Vi%20a%20demo%20da%20DiretorIA%20Digital%20e%20quero%20agendar%20o%20diagn%C3%B3stico.';
+const ctaHTML=()=>`<p>Quer essa equipe trabalhando na sua empresa? <a href="${WA}" target="_blank" rel="noopener">Agende o diagnóstico com a Laura Monique pelo WhatsApp</a>.</p>`;
 /* Identidade visual de cada agente: função completa, cor, cor do símbolo e símbolo próprio */
 const V={
  nexo:{fn:'Coordenação Gerencial',c:'#14B8A6',i:'#050E1F',ic:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.6"/><circle cx="19" cy="15.5" r="1.6"/><circle cx="5" cy="15.5" r="1.6"/><path d="M12 9V5.6M14.6 13.5l3 1.2M9.4 13.5l-3 1.2"/>'},
@@ -323,11 +338,13 @@ distribuidora:[t('<p>O VÉRTICE quer prometer ao Supermercado Bom Preço a entre
  d('P2','Prazo do pedido do Supermercado Bom Preço','A. Pesaram os critérios da Boa Rota: cumprir o que promete e segurança da equipe na estrada. Nada é prometido ao cliente antes da sua decisão.',[['A','Entregar em duas partes','<p>O VÉRTICE preparou a mensagem com as duas datas. Te mostro antes de enviar.</p>'],['B','Tudo depois de amanhã','<p>O VÉRTICE preparou a mensagem com a nova data. Te mostro antes de enviar.</p>']])]};
 Object.entries(CENA).forEach(([k,v])=>{S[k].ag.crit=v;S[k].feed.push('NEXO · comparando opções com os critérios da empresa')});
 const CRITS=[['qualidade','Qualidade'],['prazo','Prazo combinado'],['custo','Custo'],['atendimento','Atendimento ao cliente']];let crit='';
-function renderCrit(){$('crits').innerHTML=CRITS.map(([k,v])=>`<button class="chip" data-cr="${k}" aria-pressed="${k===crit}">${v}</button>`).join('')}
+function renderCrit(){$('crits').innerHTML=CRITS.map(([k,v])=>`<button class="chip" data-cr="${k}" aria-pressed="${k===crit}">${v}</button>`).join('');
+ const nm=(CRITS.find(x=>x[0]===crit)||[])[1];$('critOk').innerHTML=nm?`<b>✓ Registrado:</b> ${nm} vem primeiro. Os agentes vão considerar isso ao resolver o seu caso.`:''}
 
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hhmm=()=>{const x=new Date();return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+const horaCena=k=>{const h=(ORDEM.find(o=>o[2]===k)||[,'09:00'])[1].split(':').map(Number),m=h[0]*60+h[1]+4;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let setor='limpeza',fi=0,view='home',lastFocus=null;const done={},extra={};let act={},live='';
 
@@ -348,7 +365,7 @@ function M(m,key){
  if(m.k==='me')return `<div class="b me">${esc(m.x)}</div>`;
  if(m.k==='t')return `<div class="b">${m.h}</div>`;
  if(m.k==='tb')return `<div class="b"><div class="tw"><table><thead><tr>${m.th.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${m.rows.map(r=>`<tr>${r.map(c=>`<td${/R\$/.test(c)?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${m.f||''}</div>`;
- if(m.k==='d'){const ch=done[key];return `<div class="b card ${m.p}"><p><span class="tag">${m.p}</span><span class="tag">Decisão para você</span></p><p><b>${m.ti}</b></p><p>${/^Contexto/.test(m.rec)?'':'Recomendo: '}${m.rec}</p>${ch?`<div class="done">Você escolheu ${ch}</div>`:`<div class="opts">${m.o.map(o=>`<button class="opt" data-dk="${key}" data-o="${o[0]}">${o[0]}) ${o[1]}</button>`).join('')}</div>`}</div>`}
+ if(m.k==='d'){const ch=done[key];return `<div class="b card ${m.p}"><p><span class="tag ${m.p}">${m.p==='P1'?'Urgente':'Importante'}</span><span class="tag">Decisão para você</span></p><p><b>${m.ti}</b></p><p>${/^Contexto/.test(m.rec)?'':'Recomendo: '}${m.rec}</p>${ch?`<div class="done">Você escolheu ${ch}</div>`:`<div class="opts">${m.o.map(o=>`<button class="opt" data-dk="${key}" data-o="${o[0]}">${o[0]}) ${o[1]}</button>`).join('')}</div>`}</div>`}
  return '';
 }
 function renderDia(){const s=S[setor];
@@ -379,7 +396,8 @@ function C(){return conv[view]}
 function saveScroll(){}
 function openAgent(id){if(!G[id]||!soEscola(id))return;view=id;const a=G[id];
  $('home').hidden=true;$('chat').hidden=false;renderSide();drawer(false);
- $('ch').innerHTML=`${av(a)}<div><b>${a.nm} · ${V[id].fn}</b><p>Candidato à vaga · ${S[setor].nm}</p></div>`;
+ const nmc=(CRITS.find(x=>x[0]===crit)||[])[1];
+ $('ch').innerHTML=`${av(a)}<div class="cht"><b>${a.nm} · ${V[id].fn}</b><p>Candidato à vaga · ${S[setor].nm}${nmc?' · Prioridade: '+nmc:''}</p></div><a class="hcta" href="${WA}" target="_blank" rel="noopener"><span class="lg">Agendar diagnóstico</span><span class="sm">Agendar</span></a>`;
  let c=conv[id];
  if(!c){const el=document.createElement('div');el.className='msgs';el.setAttribute('aria-live','polite');$('mw').appendChild(el);
   c=conv[id]={a,el,hist:[],turns:0,mode:CFG.fn?'ia':'guia',busy:false};startEnt(c)}
@@ -409,15 +427,15 @@ function guided(c){const a=c.a;bubble(c,`<p>${a.apres}</p><p>Antes de te dizer o
  const q=bubble(c,`<p><b>${a.gq}</b></p><div class="opts">${a.go.map((o,i)=>`<button class="opt" data-go="${i}">${o[0]}</button>`).join('')}</div>`);q.dataset.q='1'}
 function guidedAnswer(c,i){const a=c.a,o=a.go[i];c.el.querySelectorAll('[data-q] .opts').forEach(x=>x.remove());bubble(c,esc(o[0]),true);
  if(CFG.fn&&$('c1').checked)callFn({acao:'resposta',setor,agente:a.id,sessao,salvar:true,texto:o[0]}).catch(()=>{});
- bubble(c,`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
+ bubble(c,`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul>${ctaHTML()}`)}
 async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bubble(c,esc(v),true);c.hist.push({role:'user',content:v});counter();
  const ty=bubble(c,DOTS);
  const tm=setTimeout(()=>{if(ty.isConnected&&ty.querySelector('.dots'))ty.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> <span class="typing" role="status">Analisando o seu caso com cuidado…</span>'},6000);
- try{const t=await streamFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked,criterio:crit},ty,c);c.hist.push({role:'assistant',content:t});
-  if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
+ const corpo={acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked,criterio:crit};
+ try{let t;try{t=await streamFn(corpo,ty,c)}catch(e1){ty.innerHTML=DOTS;t=await streamFn({...corpo,salvar:false},ty,c)}c.hist.push({role:'assistant',content:t});
+  if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista.</p>${ctaHTML()}`)}
  catch(e){clearTimeout(tm);
-  if(ty.querySelector('.dots')||!ty.textContent.trim()){ty.remove();c.hist.pop();c.turns--;c.el.lastElementChild?.remove();$('iq').value=v;bubble(c,'<p>Tive um problema para responder agora. A sua mensagem voltou para a caixa: é só enviar de novo.</p>')}
-  else{const parcial=ty.textContent.trim();c.hist.push({role:'assistant',content:parcial});bubble(c,'<p>A conexão caiu no meio da resposta. Se quiser, peça para eu continuar.</p>')}}
+  ty.remove();c.hist.pop();c.turns--;c.el.lastElementChild?.remove();$('iq').value=v;bubble(c,'<p>Tive um problema para responder agora. A sua mensagem voltou para a caixa: é só enviar de novo.</p>')}
  clearTimeout(tm);c.busy=false;counter()}
 
 /* ---------- Eventos ---------- */
@@ -427,7 +445,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(x.open){openAgent(x.open);return}
  if(x.go!==undefined){const c=C();if(c)guidedAnswer(c,+x.go);return}
  if(x.dk){const [st,ai,i]=x.dk.split('|'),m=S[st].ag[ai][+i],o=m.o.find(z=>z[0]===x.o);done[x.dk]=o[0]+': '+o[1];
-  (extra[st+ai]=extra[st+ai]||[]).push({k:'me',x:o[1]},t(o[2].replace('{agora}',hhmm())));renderDia();return}
+  (extra[st+ai]=extra[st+ai]||[]).push({k:'me',x:o[1]},t(o[2].replace('{agora}',horaCena(ai))));renderDia();return}
  if(x.aviso){lastFocus=b;$('modal').classList.add('on');$('mclose').focus();return}
  if(b.id==='mclose'){$('modal').classList.remove('on');if(lastFocus)lastFocus.focus();return}
  if(b.id==='homeBtn'){goHome();return}
@@ -437,7 +455,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
  if($('modal').classList.contains('on')){$('modal').classList.remove('on');if(lastFocus)lastFocus.focus()}
  else if($('side').classList.contains('open')){drawer(false);$('menu').focus()}});
 $('selSetor').addEventListener('change',e=>setSetor(e.target.value,true));
-$('c2').addEventListener('change',e=>$('cf').classList.toggle('on',e.target.checked));
+$('cfBtn').addEventListener('click',()=>{const on=!$('cf').classList.contains('on');$('cf').classList.toggle('on',on);$('cfBtn').setAttribute('aria-expanded',on);if(on)$('cn').focus()});
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const nome=$('cn').value.trim(),contato=$('cc').value.trim();
  if(!nome||!contato){$('cfmsg').textContent='Preencha o nome e o contato.';return}
  if(!CFG.fn){$('cfmsg').textContent='Nesta prévia nada é enviado. Escreva para '+CONTATO+'.';return}
