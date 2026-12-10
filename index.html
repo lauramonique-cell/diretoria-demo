@@ -110,6 +110,27 @@ h1 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--tld)}
 .aviso b{display:block;margin-bottom:4px}.aviso p{margin:0 0 6px}
 .linkb{border:0;background:none;color:var(--tld);text-decoration:underline;padding:0;font-weight:600;min-height:32px}
 .dia{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+/* Equipe na tela inicial: só no celular (no notebook, a equipe fica na lateral) */
+.teamM{display:none}
+@media (max-width:860px){
+ .eyebrow,.lead,#chips,.next{display:none}
+ h1{font-size:26px;margin-bottom:14px}
+ .home-v{padding-top:16px}
+ .teamM{display:block;margin-bottom:18px}
+ .tmh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .tmh h2{margin:0;font-size:19px;white-space:nowrap}
+ .tmh label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+ .tmh select{border:1px solid var(--ln);background:var(--pn);border-radius:10px;padding:6px 8px;min-height:40px;font-size:14px;max-width:52vw}
+ .tmsub{margin:4px 0 10px;font-size:13.5px;color:var(--mut)}
+ #teamL{display:grid;gap:8px}
+ .tm{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--ln);background:var(--pn);border-radius:14px;padding:10px 12px;min-height:62px;text-align:left}
+ .tm.nx{border-color:var(--tl);background:rgba(20,184,166,.07)}
+ .tm .tx b{color:var(--ink);font-size:15px}.tm .tx em{color:var(--mut);font-size:13px}.tm .tx small{color:var(--mut)}
+ .tm .go{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--tld)}
+ .diaBtn{width:100%;margin-top:12px;background:var(--nv2);color:#fff}
+ .diaBtn:hover{background:var(--nv)}
+ .dia:not(.on){display:none}
+}
 .dh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:16px 18px 10px}
 .dh h2{margin:0;font-size:20px}
 .dh span{font-size:13px;color:var(--mut)}
@@ -168,9 +189,10 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 <h1>Você decide. <em>A DiretorIA executa.</em></h1>
 <p class="lead">Uma equipe de agentes de IA trabalhando na gestão da sua empresa: confere, cobra, avisa antes de vencer e só decide com você. Escolha o seu setor.</p>
 <div class="chips" id="chips" role="group" aria-label="Setor"></div>
+<section class="teamM" aria-labelledby="tmT"><div class="tmh"><h2 id="tmT">Sua equipe</h2><select id="selSetorM" aria-label="Setor da demonstração"></select></div><p class="tmsub">Toque em um agente para entrevistá-lo. Cada um é um candidato à vaga na sua empresa.</p><div id="teamL"></div><button class="btn diaBtn" id="diaBtn" type="button" aria-expanded="false" aria-controls="diaS">Ver um dia com a equipe</button></section>
 <div class="crit"><b id="critT">Na sua empresa, quando prazo e qualidade entram em conflito, o que vem primeiro?</b><span>Opcional. Os agentes usam a sua resposta ao resolver o seu caso.</span><div class="chips" id="crits" role="group" aria-labelledby="critT"></div><p class="critok" id="critOk" aria-live="polite"></p></div>
 <div class="aviso"><b>Antes de começar</b><p>Esta é uma demonstração com empresa e dados fictícios. As conversas com os agentes usam inteligência artificial. Não digite dados reais de pessoas: nomes de funcionários, clientes ou pacientes, dados de saúde, salário ou documentos. Suas respostas só são guardadas se você autorizar.</p><button class="linkb" data-aviso="1" type="button">Ler o aviso de privacidade</button></div>
-<section class="dia" aria-labelledby="diaT">
+<section class="dia" id="diaS" aria-labelledby="diaT">
 <div class="dh"><h2 id="diaT">Um dia com a equipe</h2><span id="emp"></span></div>
 <div class="now" aria-live="off"><span class="d"></span><b>Acontecendo agora</b><span id="nowTxt"></span></div>
 <div id="tl"></div>
@@ -185,6 +207,19 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 .chat{display:flex;flex-direction:column;height:100dvh}
 .ch{display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);background:var(--pn);border-bottom:1px solid var(--ln)}
 .ch p{margin:0;color:var(--mut);font-size:13px}
+.privs{font-weight:400;color:var(--mut)}
+.ctab .sm{display:none}
+/* Celular: entrevista com mais espaço para a conversa */
+@media (max-width:860px){
+ .ch{gap:10px;padding:8px 12px}.ch .av{width:34px;height:34px}
+ .ch .cht b,.ch .cht p{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ch .cht b{font-size:14px}.ch .cht p{font-size:12px}
+ .consent{padding:0 12px;font-size:13px}
+ .consent summary{min-height:40px;padding:6px 0}
+ .ctab{padding:4px 0 6px;flex-wrap:nowrap}.ctab.cfopen{flex-wrap:wrap}
+ .ctab .lg{display:none}.ctab .sm{display:inline}
+ .ctab .linkb{white-space:nowrap;flex:none}
+}
 .consent{background:var(--pn);border-bottom:1px solid var(--ln);padding:0 max(3vw,14px);font-size:14px}
 .consent summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px;display:flex;align-items:center}
 .consent label{display:flex;gap:10px;align-items:flex-start;padding:4px 0;min-height:40px}
@@ -210,10 +245,10 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 </style>
 <section class="chat" id="chat" hidden aria-label="Entrevista">
 <div class="ch" id="ch"></div>
-<details class="consent" id="consent" open><summary>Privacidade</summary>
+<details class="consent" id="consent" open><summary>Privacidade<span class="privs" id="privS">: suas respostas não são guardadas</span></summary>
 <label><input type="checkbox" id="c1"> <span>Autorizo a DiretorIA Digital a guardar minhas respostas desta entrevista, sem meu nome, para pesquisa e melhoria do produto. <button class="linkb" data-aviso="1" type="button">Aviso de privacidade</button></span></label>
 </details>
-<div class="consent ctab"><span>Prefere que a Laura Monique te chame?</span><button class="linkb" id="cfBtn" type="button" aria-expanded="false" aria-controls="cf">Deixar meu contato</button>
+<div class="consent ctab"><span class="lg">Prefere que a Laura Monique te chame?</span><button class="linkb" id="cfBtn" type="button" aria-expanded="false" aria-controls="cf"><span class="lg">Deixar meu contato</span><span class="sm">Prefere que a Laura te chame? Deixe seu contato</span></button>
 <form class="cf" id="cf"><input id="cn" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80"><input id="cc" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail" maxlength="120"><button>Enviar contato</button></form><small>Seu nome e contato são usados só para responder ao seu pedido, como explica o aviso de privacidade.</small>
 <div id="cfmsg" class="typing" aria-live="polite"></div>
 </div>
@@ -357,7 +392,9 @@ function renderSide(){const cur=view==='home'?'':view;
  const n=G.nexo;
  $('nexoTile').innerHTML=`<button class="tile" data-open="nexo" aria-current="${cur==='nexo'}">${av(n,'lg')}<span class="badge" aria-hidden="true">★</span><span class="tx"><b>NEXO</b><em>${V.nexo.fn}</em><small id="pv-nexo">${prev('nexo')}</small></span></button>`;
  $('lista').innerHTML=A.filter(a=>a.id!=='nexo'&&soEscola(a.id)).map(a=>`<button class="it" data-open="${a.id}" aria-current="${cur===a.id}">${av(a)}<span class="tx"><b>${a.nm}</b><em>${V[a.id].fn}</em><small id="pv-${a.id}">${prev(a.id)}</small></span></button>`).join('')}
-function updPrev(){A.forEach(a=>{const el=$('pv-'+a.id);if(el)el.innerHTML=prev(a.id)})}
+function renderTeamM(){const ids=['nexo',...A.filter(a=>a.id!=='nexo'&&soEscola(a.id)).map(a=>a.id)];
+ $('teamL').innerHTML=ids.map(id=>{const a=G[id];return `<button class="tm${id==='nexo'?' nx':''}" data-open="${id}">${av(a)}<span class="tx"><b>${a.nm}${id==='nexo'?' ★':''}</b><em>${V[id].fn}</em><small id="pm-${id}">${prev(id)}</small></span><span class="go" aria-hidden="true">Entrevistar ›</span></button>`}).join('')}
+function updPrev(){A.forEach(a=>{const el=$('pv-'+a.id);if(el)el.innerHTML=prev(a.id);const m=$('pm-'+a.id);if(m)m.innerHTML=prev(a.id)})}
 
 /* ---------- Início: um dia com a equipe ---------- */
 function M(m,key){
@@ -378,10 +415,10 @@ function tick(){const f=S[setor].feed,x=f[fi%f.length],[nm,acao]=x.split(' · ')
 /* ---------- Setor ---------- */
 function setSetor(id,push){if(!S[id])return;setor=id;
  $('chips').innerHTML=Object.entries(S).map(([k,v])=>`<button class="chip" data-st="${k}" aria-pressed="${k===setor}">${v.nm}</button>`).join('');
- $('selSetor').innerHTML=Object.entries(S).map(([k,v])=>`<option value="${k}"${k===setor?' selected':''}>${v.nm}</option>`).join('');
+ $('selSetor').innerHTML=$('selSetorM').innerHTML=Object.entries(S).map(([k,v])=>`<option value="${k}"${k===setor?' selected':''}>${v.nm}</option>`).join('');
  $('mSetor').textContent=S[id].nm;
  act={};live='';S[id].feed.forEach(x=>{const [nm,acao]=x.split(' · '),a=A.find(z=>z.nm===nm);if(a&&!act[a.id])act[a.id]=acao});
- fi=0;renderSide();renderDia();tick();
+ fi=0;renderSide();renderTeamM();renderDia();tick();
  resetConv();if(view!=='home'){if(soEscola(view))openAgent(view);else goHome()}
  if(push)history.replaceState(null,'','?setor='+id)}
 
@@ -455,7 +492,11 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
  if($('modal').classList.contains('on')){$('modal').classList.remove('on');if(lastFocus)lastFocus.focus()}
  else if($('side').classList.contains('open')){drawer(false);$('menu').focus()}});
 $('selSetor').addEventListener('change',e=>setSetor(e.target.value,true));
-$('cfBtn').addEventListener('click',()=>{const on=!$('cf').classList.contains('on');$('cf').classList.toggle('on',on);$('cfBtn').setAttribute('aria-expanded',on);if(on)$('cn').focus()});
+$('selSetorM').addEventListener('change',e=>setSetor(e.target.value,true));
+$('diaBtn').addEventListener('click',()=>{const on=!$('diaS').classList.contains('on');$('diaS').classList.toggle('on',on);$('diaBtn').setAttribute('aria-expanded',on);$('diaBtn').textContent=on?'Ocultar o dia com a equipe':'Ver um dia com a equipe';if(on)$('diaS').scrollIntoView({behavior:red?'auto':'smooth',block:'start'})});
+const cel=matchMedia('(max-width:860px)');if(cel.matches)$('consent').open=false;
+$('c1').addEventListener('change',e=>{$('privS').textContent=e.target.checked?': você autorizou guardar as respostas, sem o seu nome':': suas respostas não são guardadas'});
+$('cfBtn').addEventListener('click',()=>{const on=!$('cf').classList.contains('on');$('cf').classList.toggle('on',on);$('cf').parentElement.classList.toggle('cfopen',on);$('cfBtn').setAttribute('aria-expanded',on);if(on)$('cn').focus()});
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const nome=$('cn').value.trim(),contato=$('cc').value.trim();
  if(!nome||!contato){$('cfmsg').textContent='Preencha o nome e o contato.';return}
  if(!CFG.fn){$('cfmsg').textContent='Nesta prévia nada é enviado. Escreva para '+CONTATO+'.';return}
