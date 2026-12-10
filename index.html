@@ -92,6 +92,8 @@ h1 em{font-family:"Instrument Serif",serif;font-weight:400;color:var(--tld)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{border:1px solid var(--ln);background:var(--pn);border-radius:20px;padding:8px 14px;min-height:44px;font-size:14px}
 .chip[aria-pressed=true]{background:var(--nv2);color:#fff;border-color:var(--nv2)}
+.crit{margin:-4px 0 18px}.crit b{display:block;font-size:15px}.crit span{display:block;font-size:13px;color:var(--mut);margin-bottom:8px}.crit .chips{margin:0}
+.crit .chip[aria-pressed=true]{background:var(--tl);color:var(--nv);border-color:var(--tl)}
 .aviso{background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--tl);border-radius:12px;padding:14px 16px;margin-bottom:18px;font-size:14px}
 .aviso b{display:block;margin-bottom:4px}.aviso p{margin:0 0 6px}
 .linkb{border:0;background:none;color:var(--tld);text-decoration:underline;padding:0;font-weight:600;min-height:32px}
@@ -142,6 +144,7 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 <h1>Você decide. <em>A DiretorIA executa.</em></h1>
 <p class="lead">Uma equipe de agentes de IA trabalhando na gestão da sua empresa: confere, cobra, avisa antes de vencer e só decide com você. Escolha o seu setor.</p>
 <div class="chips" id="chips" role="group" aria-label="Setor"></div>
+<div class="crit"><b id="critT">Na sua empresa, quando prazo e qualidade entram em conflito, o que vem primeiro?</b><span>Opcional. Os agentes usam a sua resposta ao resolver o seu caso.</span><div class="chips" id="crits" role="group" aria-labelledby="critT"></div></div>
 <div class="aviso"><b>Antes de começar</b><p>Esta é uma demonstração com empresa e dados fictícios. As conversas com os agentes usam inteligência artificial. Não digite dados reais de pessoas: nomes de funcionários, clientes ou pacientes, dados de saúde, salário ou documentos. Suas respostas só são guardadas se você autorizar.</p><button class="linkb" data-aviso="1" type="button">Ler o aviso de privacidade</button></div>
 <section class="dia" aria-labelledby="diaT">
 <div class="dh"><h2 id="diaT">Um dia com a equipe</h2><span id="emp"></span></div>
@@ -211,6 +214,7 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 <p><b>Base legal:</b> o seu consentimento (Lei 13.709/2018, art. 7º, I), que você pode retirar a qualquer momento.</p>
 <p><b>Por quanto tempo:</b> 12 meses. Depois disso, os dados são apagados.</p>
 <p><b>Com quem:</b> com os serviços que hospedam o site e o banco de dados e com o serviço de inteligência artificial que gera as respostas, que podem ficar fora do Brasil. Não vendemos nem repassamos seus dados.</p>
+<p><b>Dados de acesso:</b> ao abrir esta página, os serviços que a hospedam (GitHub) e o serviço de fontes do Google recebem dados técnicos do acesso, como o endereço IP e o navegador, necessários para exibir a página. A base legal é o legítimo interesse (Lei 13.709/2018, art. 7º, IX). Esses dados não ficam conosco.</p>
 <p><b>Seus direitos:</b> pedir acesso, correção ou exclusão dos seus dados, ou retirar o consentimento, pelo e-mail lauramonique@diretoriadigital.com.</p>
 <p>Por favor, não escreva nomes de funcionários, clientes ou pacientes, nem dados de saúde, salário ou documentos.</p>
 <button id="mclose">Fechar</button></div></div>
@@ -222,7 +226,7 @@ const CFG={fn:'https://pjdhqssuerlcwpjidbmc.supabase.co/functions/v1/entrevista'
 
 const ag=(id,nm,mo,c,vaga,apres,so,ok,nunca,gq,go,ex)=>({id,nm,mo,c,vaga,apres,so,ok,nunca,gq,go,ex});
 const A=[
-ag('nexo','NEXO','NX','#c2410c','Coordenação','Sou o NEXO, candidato a coordenador da sua equipe. Eu sei o que cada área está fazendo, cobro o que está parado e te entrego, uma vez por dia, só o que precisa da sua decisão.',
+ag('nexo','NEXO','NX','#c2410c','Coordenação','Sou o NEXO, candidato a coordenador da sua equipe. Eu acompanho o que cada área está fazendo, cobro o que está parado e te mantenho a par de tudo: o que precisa da sua decisão chega em destaque, com a minha recomendação, e o restante chega organizado para você acompanhar sem se perder.',
  'organizo as mensagens que chegam, monto o resumo da manhã e marco as pendências paradas','qualquer mensagem fora das respostas-padrão e e-mails a clientes','pagamento, assinatura em seu nome e compromisso com cliente',
  'O que mais te tira o sono na rotina?',[['Mensagens que se perdem no WhatsApp','a triagem das mensagens e o resumo da manhã'],['Coisas combinadas que ninguém cobra','as pendências paradas e a cobrança de cada responsável'],['Reuniões sem registro','a ata com o responsável e o prazo de cada ação']],
  {limpeza:'confiro as fotos da rotina que a equipe manda e cobro quem não enviou',escola:'separo as mensagens dos pais por assunto e respondo as de rotina com o texto aprovado',clinica:'monto a ata da reunião com os coordenadores e cobro cada responsável',distribuidora:'junto os pedidos que chegam pelo WhatsApp e passo para quem separa'}),
@@ -283,7 +287,20 @@ const V={
  lastro:{fn:'Administrativo & Financeiro',c:'#5B6CF0',i:'#fff',ic:'<path d="M6 19v-4M12 19V9M18 19V5"/>'},
  vertice:{fn:'Comercial & Expansão',c:'#F2A93B',i:'#050E1F',ic:'<path d="M4 18l6-7 4 3 6-8"/><path d="M15 6h5v5"/>'},
  elo:{fn:'Contratos & Conformidade',c:'#B07CF0',i:'#050E1F',ic:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'}};
-const ORDEM=[['nexo','07:00'],['pulso','07:20'],['lastro','08:05'],['elo','09:30'],['vertice','10:15']];
+const ORDEM=[['nexo','07:00','nexo'],['pulso','07:20','pulso'],['lastro','08:05','lastro'],['elo','09:30','elo'],['vertice','10:15','vertice'],['nexo','11:40','crit']];
+/* Cena dos critérios: a equipe decide com os critérios da empresa e a decisão fica com o dono */
+const CENA={
+limpeza:[t('<p>O VÉRTICE quer confirmar ao Hospital Modelo o início do novo posto na segunda. O PULSO informou que faltam 2 pessoas treinadas para cobrir a escala.</p>'),t('<p>Comparei as opções. <b>A)</b> Começar por etapas: 3 postos na segunda e 2 na quinta. Risco: o cliente pode estranhar. <b>B)</b> Propor nova data, na quinta. Risco: prazo maior que o pedido.</p>'),
+ d('P2','Início do novo posto no Hospital Modelo','A. Pesaram os critérios da Limpa Bem: qualidade antes de prazo e respeito à escala da equipe. Ninguém confirma nada ao cliente antes da sua decisão.',[['A','Começar por etapas','<p>O VÉRTICE preparou a proposta por etapas. Te mostro o texto antes de enviar ao cliente.</p>'],['B','Propor nova data','<p>O VÉRTICE preparou o e-mail propondo quinta-feira. Te mostro antes de enviar.</p>']])],
+escola:[t('<p>O VÉRTICE recebeu 6 pedidos de matrícula para o 3º ano depois do prazo. A turma está completa, e o PULSO informou que não há professor disponível para abrir outra turma antes de fevereiro.</p>'),t('<p>Comparei as opções. <b>A)</b> Lista de espera, com resposta às famílias até 15/01. Risco: algumas famílias podem desistir. <b>B)</b> Oferecer vaga no turno da tarde, onde há lugar. Risco: nem todas as famílias podem mudar de turno.</p>'),
+ d('P2','Pedidos de matrícula fora do prazo','B, e A para quem não puder mudar de turno. Pesaram os critérios do Colégio Horizonte: qualidade do ensino antes de crescimento e transparência com as famílias. Nenhuma resposta sai antes da sua decisão.',[['A','Só lista de espera','<p>O VÉRTICE preparou a mensagem da lista de espera. Te mostro antes de enviar.</p>'],['B','Turno da tarde e lista de espera','<p>O VÉRTICE preparou as duas mensagens. Te mostro antes de enviar.</p>']])],
+clinica:[t('<p>O VÉRTICE quer confirmar à operadora Vida Total o início das consultas de cardiologia na próxima semana. O PULSO informou que o cardiologista só tem 2 turnos livres até março.</p>'),t('<p>Comparei as opções. <b>A)</b> Começar com 2 turnos e ampliar em março. Risco: fila maior no início. <b>B)</b> Propor início em março, com a agenda completa. Risco: a operadora pode preferir outra clínica.</p>'),
+ d('P2','Início da cardiologia pela Vida Total','A. Pesaram os critérios da Vida Plena: segurança do paciente antes de volume e não prometer o que a agenda não comporta. Nada é confirmado à operadora antes da sua decisão.',[['A','Começar com 2 turnos','<p>O VÉRTICE preparou a resposta à operadora com a agenda real. Te mostro antes de enviar.</p>'],['B','Começar em março','<p>O VÉRTICE preparou a proposta com início em março. Te mostro antes de enviar.</p>']])],
+distribuidora:[t('<p>O VÉRTICE quer prometer ao Supermercado Bom Preço a entrega do pedido grande amanhã. O PULSO informou que não há motorista disponível amanhã sem estourar a jornada da equipe.</p>'),t('<p>Comparei as opções. <b>A)</b> Entregar em duas partes: metade amanhã e metade depois de amanhã. Risco: o cliente recebe o pedido incompleto amanhã. <b>B)</b> Entregar tudo depois de amanhã. Risco: o cliente pode comprar de outro fornecedor.</p>'),
+ d('P2','Prazo do pedido do Supermercado Bom Preço','A. Pesaram os critérios da Boa Rota: cumprir o que promete e segurança da equipe na estrada. Nada é prometido ao cliente antes da sua decisão.',[['A','Entregar em duas partes','<p>O VÉRTICE preparou a mensagem com as duas datas. Te mostro antes de enviar.</p>'],['B','Tudo depois de amanhã','<p>O VÉRTICE preparou a mensagem com a nova data. Te mostro antes de enviar.</p>']])]};
+Object.entries(CENA).forEach(([k,v])=>{S[k].ag.crit=v;S[k].feed.push('NEXO · comparando opções com os critérios da empresa')});
+const CRITS=[['qualidade','Qualidade'],['prazo','Prazo combinado'],['custo','Custo'],['atendimento','Atendimento ao cliente']];let crit='';
+function renderCrit(){$('crits').innerHTML=CRITS.map(([k,v])=>`<button class="chip" data-cr="${k}" aria-pressed="${k===crit}">${v}</button>`).join('')}
 
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -313,8 +330,8 @@ function M(m,key){
 }
 function renderDia(){const s=S[setor];
  $('emp').textContent=s.emp+' · empresa fictícia';
- $('tl').innerHTML=ORDEM.map(([id,h])=>{const a=G[id],ms=s.ag[id]||[],ex=extra[setor+id]||[];
-  return `<article class="blk"><div class="bh">${av(a,'sm')}<div><b>${a.nm}</b> · ${V[id].fn}<small>${h}</small></div></div><div class="bb">${ms.map((m,i)=>M(m,setor+'|'+id+'|'+i)).join('')}${ex.map(m=>M(m)).join('')}</div></article>`}).join('')}
+ $('tl').innerHTML=ORDEM.map(([id,h,k])=>{const a=G[id],ms=s.ag[k]||[],ex=extra[setor+k]||[];
+  return `<article class="blk"><div class="bh">${av(a,'sm')}<div><b>${a.nm}</b> · ${V[id].fn}<small>${h}</small></div></div><div class="bb">${ms.map((m,i)=>M(m,setor+'|'+k+'|'+i)).join('')}${ex.map(m=>M(m)).join('')}</div></article>`}).join('')}
 function tick(){const f=S[setor].feed,x=f[fi%f.length],[nm,acao]=x.split(' · '),a=A.find(z=>z.nm===nm);
  $('nowTxt').textContent=x;if(a){act[a.id]=acao;live=a.id}updPrev()}
 
@@ -353,7 +370,7 @@ async function callFn(body){if(!CFG.fn)throw new Error('sem config');
  if(!r.ok)throw new Error('http '+r.status);return r.json()}
 async function startEnt(c){
  if(c.mode==='ia'){c.busy=true;counter();const ty=bubble(c,'<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>');
-  try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:false});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});c.busy=false;counter();return}
+  try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:false,criterio:crit});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});c.busy=false;counter();return}
   catch(e){ty.remove();c.mode='guia';c.busy=false}}
  guided(c);counter()}
 function guided(c){const a=c.a;bubble(c,`<p>${a.apres}</p><p>Antes de te dizer o que eu faria, posso entender onde dói?</p>`);
@@ -363,7 +380,7 @@ function guidedAnswer(c,i){const a=c.a,o=a.go[i];c.el.querySelectorAll('[data-q]
  bubble(c,`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
 async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bubble(c,esc(v),true);c.hist.push({role:'user',content:v});counter();
  const ty=bubble(c,'<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>');
- try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});
+ try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked,criterio:crit});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});
   if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
  catch(e){ty.remove();c.hist.pop();c.turns--;c.mode='guia';bubble(c,'<p>Vou seguir pelas opções daqui em diante.</p>');guided(c)}
  c.busy=false;counter()}
@@ -371,6 +388,7 @@ async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bu
 /* ---------- Eventos ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
  if(x.st){setSetor(x.st,true);return}
+ if(x.cr){crit=crit===x.cr?'':x.cr;renderCrit();return}
  if(x.open){openAgent(x.open);return}
  if(x.go!==undefined){const c=C();if(c)guidedAnswer(c,+x.go);return}
  if(x.dk){const [st,ai,i]=x.dk.split('|'),m=S[st].ag[ai][+i],o=m.o.find(z=>z[0]===x.o);done[x.dk]=o[0]+': '+o[1];
@@ -394,7 +412,7 @@ $('ifm').addEventListener('submit',e=>{e.preventDefault();const c=C();const v=$(
 
 /* Setor pelo link: ?setor=escola (ou #escola, links antigos) */
 const q0=new URLSearchParams(location.search).get('setor')||location.hash.slice(1);
-setSetor(S[q0]?q0:'limpeza',false);
+renderCrit();setSetor(S[q0]?q0:'limpeza',false);
 if(!red)setInterval(()=>{if(!document.hidden){fi++;tick()}},2800);
 }
 </script>
