@@ -191,7 +191,7 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 <div class="chips" id="chips" role="group" aria-label="Setor"></div>
 <section class="teamM" aria-labelledby="tmT"><div class="tmh"><h2 id="tmT">Sua equipe</h2><select id="selSetorM" aria-label="Setor da demonstração"></select></div><p class="tmsub">Toque em um agente para entrevistá-lo. Cada um é um candidato à vaga na sua empresa.</p><div id="teamL"></div><button class="btn diaBtn" id="diaBtn" type="button" aria-expanded="false" aria-controls="diaS">Ver um dia com a equipe</button></section>
 <div class="crit"><b id="critT">Na sua empresa, quando prazo e qualidade entram em conflito, o que vem primeiro?</b><span>Opcional. Os agentes usam a sua resposta ao resolver o seu caso.</span><div class="chips" id="crits" role="group" aria-labelledby="critT"></div><p class="critok" id="critOk" aria-live="polite"></p></div>
-<div class="aviso"><b>Antes de começar</b><p>Esta é uma demonstração com empresa e dados fictícios. As conversas com os agentes usam inteligência artificial. Não digite dados reais de pessoas: nomes de funcionários, clientes ou pacientes, dados de saúde, salário ou documentos. Suas respostas só são guardadas se você autorizar.</p><button class="linkb" data-aviso="1" type="button">Ler o aviso de privacidade</button></div>
+<div class="aviso"><b>Antes de começar</b><p>Esta é uma demonstração com empresa e dados fictícios. As conversas com os agentes usam inteligência artificial. Não digite dados reais de pessoas: nomes de funcionários, clientes ou pacientes, dados de saúde, salário ou documentos. As conversas são gravadas sem o seu nome, e você pode recusar a gravação na entrevista.</p><button class="linkb" data-aviso="1" type="button">Ler o aviso de privacidade</button></div>
 <section class="dia" id="diaS" aria-labelledby="diaT">
 <div class="dh"><h2 id="diaT">Um dia com a equipe</h2><span id="emp"></span></div>
 <div class="now" aria-live="off"><span class="d"></span><b>Acontecendo agora</b><span id="nowTxt"></span></div>
@@ -207,7 +207,7 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 .chat{display:flex;flex-direction:column;height:100dvh}
 .ch{display:flex;align-items:center;gap:12px;padding:12px max(3vw,14px);background:var(--pn);border-bottom:1px solid var(--ln)}
 .ch p{margin:0;color:var(--mut);font-size:13px}
-.privs{font-weight:400;color:var(--mut)}
+.grav{padding-top:8px;padding-bottom:4px}.grav p{margin:0 0 4px}.grav .gl{color:var(--mut)}.grav.off #gravT{color:var(--ok);font-weight:600}
 .ctab .sm{display:none}
 /* Celular: entrevista com mais espaço para a conversa */
 @media (max-width:860px){
@@ -245,9 +245,7 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 </style>
 <section class="chat" id="chat" hidden aria-label="Entrevista">
 <div class="ch" id="ch"></div>
-<details class="consent" id="consent" open><summary>Privacidade<span class="privs" id="privS">: suas respostas não são guardadas</span></summary>
-<label><input type="checkbox" id="c1"> <span>Autorizo a DiretorIA Digital a guardar minhas respostas desta entrevista, sem meu nome, para pesquisa e melhoria do produto. <button class="linkb" data-aviso="1" type="button">Aviso de privacidade</button></span></label>
-</details>
+<div class="consent grav" id="grav"><input type="checkbox" id="c1" checked hidden><p id="gravT"><b>Gravamos esta conversa, sem o seu nome,</b> para melhorar o produto. Não escreva dados pessoais.</p><p class="gl"><button class="linkb" id="naoGravar" type="button">Não gravar</button> · <button class="linkb" data-aviso="1" type="button">Privacidade</button></p></div>
 <div class="consent ctab"><span class="lg">Prefere que a Laura Monique te chame?</span><button class="linkb" id="cfBtn" type="button" aria-expanded="false" aria-controls="cf"><span class="lg">Deixar meu contato</span><span class="sm">Prefere que a Laura te chame? Deixe seu contato</span></button>
 <form class="cf" id="cf"><input id="cn" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome" maxlength="80"><input id="cc" placeholder="WhatsApp ou e-mail" aria-label="WhatsApp ou e-mail" maxlength="120"><button>Enviar contato</button></form><small>Seu nome e contato são usados só para responder ao seu pedido, como explica o aviso de privacidade.</small>
 <div id="cfmsg" class="typing" aria-live="polite"></div>
@@ -269,13 +267,13 @@ th{color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox">
 <h2 id="mt">Aviso de privacidade</h2>
 <p><b>Quem guarda os dados:</b> Laura Monique Rufino Leôncio, responsável pela marca DiretorIA Digital. Contato: lauramonique@diretoriadigital.com.</p>
-<p><b>O que guardamos:</b> se você autorizar, as respostas desta entrevista, o setor escolhido e a data, sem o seu nome. Se você pedir contato, também o nome e o contato que informar, guardados separados das respostas.</p>
+<p><b>O que guardamos:</b> as conversas das entrevistas (o que você escreve e as respostas dos agentes), o setor, o agente, a prioridade escolhida e a data, sem o seu nome. Antes de guardar, apagamos o que tiver formato de CPF, e-mail ou telefone, e não guardamos mensagens com possível dado sensível. Se você pedir contato, também o nome e o contato que informar, guardados separados das conversas.</p>
 <p><b>Para quê:</b> entender os problemas de gestão das empresas e melhorar o produto. O contato só é usado para responder ao seu pedido.</p>
-<p><b>Base legal:</b> o seu consentimento (Lei 13.709/2018, art. 7º, I), que você pode retirar a qualquer momento.</p>
+<p><b>Base legal:</b> para as conversas, o legítimo interesse da DiretorIA Digital em entender o uso desta demonstração e melhorar o produto (Lei 13.709/2018, art. 7º, IX, e art. 10). Para o contato, o seu pedido (art. 7º, V).</p>
 <p><b>Por quanto tempo:</b> 12 meses. Depois disso, os dados são apagados.</p>
 <p><b>Com quem:</b> com os serviços que hospedam o site e o banco de dados e com o serviço de inteligência artificial que gera as respostas, que podem ficar fora do Brasil. Não vendemos nem repassamos seus dados.</p>
 <p><b>Dados de acesso:</b> ao abrir esta página, os serviços que a hospedam (GitHub) e o serviço de fontes do Google recebem dados técnicos do acesso, como o endereço IP e o navegador, necessários para exibir a página. A base legal é o legítimo interesse (Lei 13.709/2018, art. 7º, IX). Esses dados não ficam conosco.</p>
-<p><b>Seus direitos:</b> pedir acesso, correção ou exclusão dos seus dados, ou retirar o consentimento, pelo e-mail lauramonique@diretoriadigital.com.</p>
+<p><b>Seus direitos:</b> você pode se opor à gravação a qualquer momento, tocando em "Não gravar" na entrevista ou pelo e-mail lauramonique@diretoriadigital.com, e pedir acesso, correção ou exclusão dos seus dados.</p>
 <p>Por favor, não escreva nomes de funcionários, clientes ou pacientes, nem dados de saúde, salário ou documentos.</p>
 <button id="mclose">Fechar</button></div></div>
 
@@ -457,7 +455,7 @@ async function streamFn(body,ty,c){
  if(!txt.trim())throw new Error('vazio');return txt.trim()}
 async function startEnt(c){
  if(c.mode==='ia'&&CFG.fn){c.busy=true;counter();const ty=bubble(c,DOTS);
-  try{const t=await streamFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:false,criterio:crit},ty,c);c.hist.push({role:'assistant',content:t});c.busy=false;counter();return}
+  try{const t=await streamFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:$('c1').checked,criterio:crit},ty,c);c.hist.push({role:'assistant',content:t});c.busy=false;counter();return}
   catch(e){ty.remove();c.mode='guia';c.busy=false}}
  c.mode='guia';guided(c);counter()}
 function guided(c){const a=c.a;bubble(c,`<p>${a.apres}</p><p>Antes de te dizer o que eu faria, posso entender onde dói?</p>`);
@@ -469,7 +467,7 @@ async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bu
  const ty=bubble(c,DOTS);
  const tm=setTimeout(()=>{if(ty.isConnected&&ty.querySelector('.dots'))ty.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> <span class="typing" role="status">Analisando o seu caso com cuidado…</span>'},6000);
  const corpo={acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked,criterio:crit};
- try{let t;try{t=await streamFn(corpo,ty,c)}catch(e1){ty.innerHTML=DOTS;t=await streamFn({...corpo,salvar:false},ty,c)}c.hist.push({role:'assistant',content:t});
+ try{let t;try{t=await streamFn(corpo,ty,c)}catch(e1){ty.innerHTML=DOTS;t=await streamFn({...corpo,retry:true},ty,c)}c.hist.push({role:'assistant',content:t});
   if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista.</p>${ctaHTML()}`)}
  catch(e){clearTimeout(tm);
   ty.remove();c.hist.pop();c.turns--;c.el.lastElementChild?.remove();$('iq').value=v;bubble(c,'<p>Tive um problema para responder agora. A sua mensagem voltou para a caixa: é só enviar de novo.</p>')}
@@ -494,8 +492,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;
 $('selSetor').addEventListener('change',e=>setSetor(e.target.value,true));
 $('selSetorM').addEventListener('change',e=>setSetor(e.target.value,true));
 $('diaBtn').addEventListener('click',()=>{const on=!$('diaS').classList.contains('on');$('diaS').classList.toggle('on',on);$('diaBtn').setAttribute('aria-expanded',on);$('diaBtn').textContent=on?'Ocultar o dia com a equipe':'Ver um dia com a equipe';if(on)$('diaS').scrollIntoView({behavior:red?'auto':'smooth',block:'start'})});
-const cel=matchMedia('(max-width:860px)');if(cel.matches)$('consent').open=false;
-$('c1').addEventListener('change',e=>{$('privS').textContent=e.target.checked?': você autorizou guardar as respostas, sem o seu nome':': suas respostas não são guardadas'});
+$('naoGravar').addEventListener('click',()=>{$('c1').checked=false;$('grav').classList.add('off');$('gravT').textContent='Pronto: esta conversa não será gravada.';$('naoGravar').hidden=true;$('naoGravar').nextSibling.textContent='';if(CFG.fn)callFn({acao:'apagar',sessao}).catch(()=>{})});
 $('cfBtn').addEventListener('click',()=>{const on=!$('cf').classList.contains('on');$('cf').classList.toggle('on',on);$('cf').parentElement.classList.toggle('cfopen',on);$('cfBtn').setAttribute('aria-expanded',on);if(on)$('cn').focus()});
 $('cf').addEventListener('submit',async e=>{e.preventDefault();const nome=$('cn').value.trim(),contato=$('cc').value.trim();
  if(!nome||!contato){$('cfmsg').textContent='Preencha o nome e o contato.';return}
