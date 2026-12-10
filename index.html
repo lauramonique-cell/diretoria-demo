@@ -391,10 +391,11 @@ function guidedAnswer(c,i){const a=c.a,o=a.go[i];c.el.querySelectorAll('[data-q]
  bubble(c,`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
 async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bubble(c,esc(v),true);c.hist.push({role:'user',content:v});counter();
  const ty=bubble(c,'<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>');
+ const tm=setTimeout(()=>{if(ty.isConnected)ty.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> <span class="typing" role="status">Analisando o seu caso com cuidado…</span>'},6000);
  try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked,criterio:crit});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});
   if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
- catch(e){ty.remove();c.hist.pop();c.turns--;c.mode='guia';bubble(c,'<p>Vou seguir pelas opções daqui em diante.</p>');guided(c)}
- c.busy=false;counter()}
+ catch(e){ty.remove();c.hist.pop();c.turns--;c.el.lastElementChild?.remove();$('iq').value=v;bubble(c,'<p>Tive um problema para responder agora. A sua mensagem voltou para a caixa: é só enviar de novo.</p>')}
+ clearTimeout(tm);c.busy=false;counter()}
 
 /* ---------- Eventos ---------- */
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
