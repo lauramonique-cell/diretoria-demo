@@ -379,22 +379,33 @@ function counter(){const c=C();if(!c)return;$('icnt').textContent=c.mode==='ia'?
 async function callFn(body){if(!CFG.fn)throw new Error('sem config');
  const r=await fetch(CFG.fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(!r.ok)throw new Error('http '+r.status);return r.json()}
+/* Resposta em tempo real: o texto aparece enquanto o agente escreve */
+const DOTS='<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>';
+async function streamFn(body,ty,c){
+ const r=await fetch(CFG.fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...body,stream:true})});
+ if(!r.ok||!r.body)throw new Error('http '+r.status);
+ const rd=r.body.getReader(),dec=new TextDecoder();let txt='';
+ for(;;){const {done,value}=await rd.read();if(done)break;txt+=dec.decode(value,{stream:true});
+  if(txt.trim()){ty.innerHTML=paras(txt);if(C()===c)$('mw').scrollTop=$('mw').scrollHeight}}
+ if(!txt.trim())throw new Error('vazio');return txt.trim()}
 async function startEnt(c){
- if(c.mode==='ia'){c.busy=true;counter();const ty=bubble(c,'<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>');
-  try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:false,criterio:crit});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});c.busy=false;counter();return}
+ if(c.mode==='ia'&&CFG.fn){c.busy=true;counter();const ty=bubble(c,DOTS);
+  try{const t=await streamFn({acao:'conversa',setor,agente:c.a.id,mensagens:[],sessao,salvar:false,criterio:crit},ty,c);c.hist.push({role:'assistant',content:t});c.busy=false;counter();return}
   catch(e){ty.remove();c.mode='guia';c.busy=false}}
- guided(c);counter()}
+ c.mode='guia';guided(c);counter()}
 function guided(c){const a=c.a;bubble(c,`<p>${a.apres}</p><p>Antes de te dizer o que eu faria, posso entender onde dói?</p>`);
  const q=bubble(c,`<p><b>${a.gq}</b></p><div class="opts">${a.go.map((o,i)=>`<button class="opt" data-go="${i}">${o[0]}</button>`).join('')}</div>`);q.dataset.q='1'}
 function guidedAnswer(c,i){const a=c.a,o=a.go[i];c.el.querySelectorAll('[data-q] .opts').forEach(x=>x.remove());bubble(c,esc(o[0]),true);
  if(CFG.fn&&$('c1').checked)callFn({acao:'resposta',setor,agente:a.id,sessao,salvar:true,texto:o[0]}).catch(()=>{});
  bubble(c,`<p>É exatamente onde eu entro: ${o[1]}. No seu setor, por exemplo, ${a.ex[setor]}.</p><p><b>Meu plano para a primeira semana</b></p><ul><li><b>Faço sozinho:</b> ${a.so}.</li><li><b>Preparo e peço o seu ok:</b> ${a.ok}.</li><li><b>Nunca faço:</b> ${a.nunca}.</li></ul><p>Quer essa equipe trabalhando na sua empresa? Fale com a Laura Monique: ${CONTATO}.</p>`)}
 async function send(c,v){if(c.busy||c.turns>=LIM)return;c.busy=true;c.turns++;bubble(c,esc(v),true);c.hist.push({role:'user',content:v});counter();
- const ty=bubble(c,'<span class="dots" role="status" aria-label="Digitando"><i></i><i></i><i></i></span>');
- const tm=setTimeout(()=>{if(ty.isConnected)ty.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> <span class="typing" role="status">Analisando o seu caso com cuidado…</span>'},6000);
- try{const j=await callFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked,criterio:crit});ty.innerHTML=paras(j.texto);c.hist.push({role:'assistant',content:j.texto});
+ const ty=bubble(c,DOTS);
+ const tm=setTimeout(()=>{if(ty.isConnected&&ty.querySelector('.dots'))ty.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> <span class="typing" role="status">Analisando o seu caso com cuidado…</span>'},6000);
+ try{const t=await streamFn({acao:'conversa',setor,agente:c.a.id,mensagens:c.hist,sessao,salvar:$('c1').checked,criterio:crit},ty,c);c.hist.push({role:'assistant',content:t});
   if(c.turns>=LIM)bubble(c,`<p>Chegamos ao fim desta entrevista. Para continuar a conversa, fale com a Laura Monique: ${CONTATO}.</p>`)}
- catch(e){ty.remove();c.hist.pop();c.turns--;c.el.lastElementChild?.remove();$('iq').value=v;bubble(c,'<p>Tive um problema para responder agora. A sua mensagem voltou para a caixa: é só enviar de novo.</p>')}
+ catch(e){clearTimeout(tm);
+  if(ty.querySelector('.dots')||!ty.textContent.trim()){ty.remove();c.hist.pop();c.turns--;c.el.lastElementChild?.remove();$('iq').value=v;bubble(c,'<p>Tive um problema para responder agora. A sua mensagem voltou para a caixa: é só enviar de novo.</p>')}
+  else{const parcial=ty.textContent.trim();c.hist.push({role:'assistant',content:parcial});bubble(c,'<p>A conexão caiu no meio da resposta. Se quiser, peça para eu continuar.</p>')}}
  clearTimeout(tm);c.busy=false;counter()}
 
 /* ---------- Eventos ---------- */
