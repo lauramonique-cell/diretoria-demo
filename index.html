@@ -286,8 +286,19 @@ const V={
  pulso:{fn:'Pessoas & Rotinas',c:'#F2665A',i:'#fff',ic:'<path d="M3 12h4l2.2-5 4.4 10 2.2-5H21"/>'},
  lastro:{fn:'Administrativo & Financeiro',c:'#5B6CF0',i:'#fff',ic:'<path d="M6 19v-4M12 19V9M18 19V5"/>'},
  vertice:{fn:'Comercial & Expansão',c:'#F2A93B',i:'#050E1F',ic:'<path d="M4 18l6-7 4 3 6-8"/><path d="M15 6h5v5"/>'},
- elo:{fn:'Contratos & Conformidade',c:'#B07CF0',i:'#050E1F',ic:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'}};
-const ORDEM=[['nexo','07:00','nexo'],['pulso','07:20','pulso'],['lastro','08:05','lastro'],['elo','09:30','elo'],['vertice','10:15','vertice'],['nexo','11:40','crit']];
+ elo:{fn:'Contratos & Conformidade',c:'#B07CF0',i:'#050E1F',ic:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>'},
+ trilha:{fn:'Coordenação Pedagógica',c:'#7ED957',i:'#050E1F',ic:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h2a4 4 0 0 0 4-4v-4a4 4 0 0 1 4-4"/>'}};
+/* TRILHA: agente só do setor Escola */
+A.push(ag('trilha','TRILHA','TR','#7ED957','Coordenação pedagógica','Sou o TRILHA, candidato a assistente da coordenação pedagógica. Eu cuido para que nenhum prazo pedagógico passe: planos, notas, conselhos de classe e frequência. Organizo as reuniões e o acompanhamento, para a coordenação ficar livre para o que é dela: o pedagógico.',
+ 'monto o calendário pedagógico, lembro os professores dos prazos, preparo pautas e atas e acompanho a frequência','comunicados e convites às famílias, devolutivas aos professores e as listas que a escola precisa enviar a órgãos externos','avaliar aluno, sugerir diagnóstico ou tratamento, decidir sanção, mediar sozinho conflito ou bullying e pontuar professores',
+ 'Onde a coordenação pedagógica mais se aperta?',[['Notas e diários atrasados','o calendário de prazos com lembretes aos professores'],['Conselho de classe sem registro','a pauta e a ata, com responsável e prazo de cada encaminhamento'],['Faltas que ninguém acompanha','o alerta de frequência, para a coordenação decidir o contato com a família']],
+ {escola:'monto a pauta do conselho de classe e lembro os professores que ainda não lançaram as notas'}));
+G.trilha=A[A.length-1];
+const soEscola=id=>id!=='trilha'||setor==='escola';
+const ORDEM=[['nexo','07:00','nexo'],['pulso','07:20','pulso'],['lastro','08:05','lastro'],['trilha','08:40','trilha'],['elo','09:30','elo'],['vertice','10:15','vertice'],['nexo','11:40','crit']];
+S.escola.ag.trilha=[w('Conferi o lançamento das notas do bimestre às 7h50.'),t('<p>A ata do conselho de classe do 7º ano está pronta: 4 encaminhamentos, cada um com responsável e prazo. 3 professores ainda não lançaram as notas; já mandei o lembrete, com o prazo de sexta.</p>'),
+ d('P2','Alerta de frequência: 2 alunos passaram do limite de faltas definido pela escola','A. Uma conversa com a família costuma resolver melhor do que um aviso.',[['A','Convidar as famílias para conversar','<p>Preparei o convite para a coordenação revisar antes de enviar. Os próximos passos ficam com vocês.</p>'],['B','A coordenação liga','<p>Montei a lista com o histórico de faltas para a coordenação ligar.</p>']])];
+S.escola.feed.splice(3,0,'TRILHA · conferindo o lançamento das notas do bimestre');
 /* Cena dos critérios: a equipe decide com os critérios da empresa e a decisão fica com o dono */
 const CENA={
 limpeza:[t('<p>O VÉRTICE quer confirmar ao Hospital Modelo o início do novo posto na segunda. O PULSO informou que faltam 2 pessoas treinadas para cobrir a escala.</p>'),t('<p>Comparei as opções. <b>A)</b> Começar por etapas: 3 postos na segunda e 2 na quinta. Risco: o cliente pode estranhar. <b>B)</b> Propor nova data, na quinta. Risco: prazo maior que o pedido.</p>'),
@@ -316,7 +327,7 @@ function renderSide(){const cur=view==='home'?'':view;
  $('homeBtn').setAttribute('aria-current',view==='home');
  const n=G.nexo;
  $('nexoTile').innerHTML=`<button class="tile" data-open="nexo" aria-current="${cur==='nexo'}">${av(n,'lg')}<span class="badge" aria-hidden="true">★</span><span class="tx"><b>NEXO</b><em>${V.nexo.fn}</em><small id="pv-nexo">${prev('nexo')}</small></span></button>`;
- $('lista').innerHTML=A.filter(a=>a.id!=='nexo').map(a=>`<button class="it" data-open="${a.id}" aria-current="${cur===a.id}">${av(a)}<span class="tx"><b>${a.nm}</b><em>${V[a.id].fn}</em><small id="pv-${a.id}">${prev(a.id)}</small></span></button>`).join('')}
+ $('lista').innerHTML=A.filter(a=>a.id!=='nexo'&&soEscola(a.id)).map(a=>`<button class="it" data-open="${a.id}" aria-current="${cur===a.id}">${av(a)}<span class="tx"><b>${a.nm}</b><em>${V[a.id].fn}</em><small id="pv-${a.id}">${prev(a.id)}</small></span></button>`).join('')}
 function updPrev(){A.forEach(a=>{const el=$('pv-'+a.id);if(el)el.innerHTML=prev(a.id)})}
 
 /* ---------- Início: um dia com a equipe ---------- */
@@ -330,7 +341,7 @@ function M(m,key){
 }
 function renderDia(){const s=S[setor];
  $('emp').textContent=s.emp+' · empresa fictícia';
- $('tl').innerHTML=ORDEM.map(([id,h,k])=>{const a=G[id],ms=s.ag[k]||[],ex=extra[setor+k]||[];
+ $('tl').innerHTML=ORDEM.filter(([id])=>soEscola(id)).map(([id,h,k])=>{const a=G[id],ms=s.ag[k]||[],ex=extra[setor+k]||[];
   return `<article class="blk"><div class="bh">${av(a,'sm')}<div><b>${a.nm}</b> · ${V[id].fn}<small>${h}</small></div></div><div class="bb">${ms.map((m,i)=>M(m,setor+'|'+k+'|'+i)).join('')}${ex.map(m=>M(m)).join('')}</div></article>`}).join('')}
 function tick(){const f=S[setor].feed,x=f[fi%f.length],[nm,acao]=x.split(' · '),a=A.find(z=>z.nm===nm);
  $('nowTxt').textContent=x;if(a){act[a.id]=acao;live=a.id}updPrev()}
@@ -342,7 +353,7 @@ function setSetor(id,push){if(!S[id])return;setor=id;
  $('mSetor').textContent=S[id].nm;
  act={};live='';S[id].feed.forEach(x=>{const [nm,acao]=x.split(' · '),a=A.find(z=>z.nm===nm);if(a&&!act[a.id])act[a.id]=acao});
  fi=0;renderSide();renderDia();tick();
- resetConv();if(view!=='home')openAgent(view);
+ resetConv();if(view!=='home'){if(soEscola(view))openAgent(view);else goHome()}
  if(push)history.replaceState(null,'','?setor='+id)}
 
 /* ---------- Navegação e menu do celular ---------- */
@@ -354,7 +365,7 @@ const LIM=15,sessao=Math.random().toString(36).slice(2,12);let conv={};
 function resetConv(){conv={};$('mw').innerHTML=''}
 function C(){return conv[view]}
 function saveScroll(){}
-function openAgent(id){if(!G[id])return;view=id;const a=G[id];
+function openAgent(id){if(!G[id]||!soEscola(id))return;view=id;const a=G[id];
  $('home').hidden=true;$('chat').hidden=false;renderSide();drawer(false);
  $('ch').innerHTML=`${av(a)}<div><b>${a.nm} · ${V[id].fn}</b><p>Candidato à vaga · ${S[setor].nm}</p></div>`;
  let c=conv[id];
